@@ -35,7 +35,7 @@
   { "name": "Chillout Lounge", "url": "https://strm112.1.fm/chilloutlounge_mobile_mp3", "logo": "https://co.radio.net/175/1fmchillout.png" },
   { "name": "FM Deep House", "url": "https://strm112.1.fm/deephouse_mobile_mp3", "logo": "https://co.radio.net/175/1fmdeephouse.png" },
   { "name": "La2", "url": "https://rtvelivestream.rtve.es/rtvesec/cat/la2_cat_main_dvr_360.m3u8", "logo": "" },
-    { "name": "", "url": "", "logo": "" },
+    { "name": "AirConnectRadio", "url": "https://tv.airconnectradio.com/live.m3u8", "logo": "" },
     { "name": "", "url": "", "logo": "" },
   
   
