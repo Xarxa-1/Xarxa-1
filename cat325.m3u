@@ -306,9 +306,8 @@ https://cdn3.wowza.com/1/RERMR282dnU5eE5Z/OHY0dVFs/hls/live/playlist.m3u8
 
 #EXTINF:-1 tvg-id="FIFAPlus.uk@Spain" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="Esport",FIFA+ Spain (720p)
 https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
-#EXTINF:-1 tvg-id="EWTNEspana.es@SD" tvg-logo="https://i.imgur.com/KvpMbkd.png" group-title="Religious",EWTN Espana
-https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/q6xkg9py/480/chunklist.m3u8
-#EXTINF:-1 tvg-id="EWTN.us@SpainLatinAmerica" tvg-logo="https://i.imgur.com/sua70RO.png" group-title="Religious",EWTN Spain & Latin America (720p)
+
+#EXTINF:-1 tvg-id="EWTN.us@SpainLatinAmerica"  tvg-logo="https://i.imgur.com/KvpMbkd.png" group-title="Religious",EWTN Spain & Latin America (720p)
 https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/live/playlist.m3u8
 
 #EXTINF:-1 tvg-id="" tvg-name="KTO (404p) [Not 24/7]" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO (404p) [Not 24/7]
@@ -338,20 +337,15 @@ https://videostream.shockmedia.com.ar/hls/canaluniversidadmdp/canaluniversidadmd
 #EXTINF:-1 tvg-id="" tvg-name="POP World TV (720p)" tvg-logo="https://i.imgur.com/LQB6G3s.jpg" group-title="Música",POP World TV (720p)
 https://janus.xpbroadcasting.com:8443/hls/popworld.m3u8
 
-#EXTINF:-1 tvg-id="RakutenTVComedyMovies.es@Austria" tvg-logo="https://i.imgur.com/Meew6eX.png" group-title="Pel·lícules",Rakuten TV Comedy Movies Austria (720p)
-https://7ed752b220a441b7b22bdf697c6c4df8.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Samsung-at_RakutenComedyMovies-1/playlist.m3u8
+
 
 #EXTINF:-1 tvg-id="" tvg-name="The Pet Collective" tvg-logo="https://i.imgur.com/F4hEPMK.png" group-title="General",The Pet Collective
 https://the-pet-collective-international-es.samsung.wurl.tv/playlist.m3u8
 
-#EXTINF:-1 tvg-id="" tvg-name="TV5Monde Europe (1080p) [Geo-blocked]" tvg-logo="https://i.imgur.com/rPAbMSu.png" group-title="General",TV5Monde Europe (1080p) [Geo-blocked]
-https://ott.tv5monde.com/Content/HLS/Live/channel(europe)/variant.m3u8
 
 #EXTINF:-1 tvg-id="" tvg-name="chefs" tvg-logo="https://i.imgur.com/rPAbMSu.png" group-title="General",TV5MONDE Chefs
 https://tvf-tv5ch.otteravision.com/tvf/tv5ch/tv5ch.m3u8
 
-#EXTINF:-1 tvg-id="" tvg-name="voyage" tvg-logo="https://i.imgur.com/rPAbMSu.png" group-title="General",TV5MONDE Voyage
-https://stream.ads.ottera.tv/cl/261003db0of4e3ltcc73bb3r10/854x480_1355200_2_f.m3u8
 
 #EXTINF:-1 tvg-id="" tvg-name="Pop (1080p)" tvg-logo="https://i.imgur.com/fGUlCY3.png" group-title="Dibuixos",Pop (1080p)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01753-narrativeentert-popkids-lggb/playlist.m3u8
@@ -371,8 +365,6 @@ http://45.228.234.30:16000/play/a03t/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://graph.facebook.com/mtssportstv/picture?width=200&height=200" group-title="Esport" tvg-name="MoreThanSports TV",MoreThanSports TV
 https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/ITSF.tablesoccer/picture?width=200&height=200" group-title="Esport" tvg-name="Int. Table Soccer Federation",Int. Table Soccer Federation
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=7333
 
 #EXTINF:-1 tvg-logo="https://graph.facebook.com/sportitaliatv/picture?width=200&height=200" group-title="Esport" tvg-name="Sport Italia",Sport Italia IT
 https://origin-001.streamup.eu/sportitalia/sihd_abr2/playlist.m3u8
@@ -399,12 +391,9 @@ https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-traceurban-
 https://cloudvideo.servers10.com:8081/8004/index.m3u8
 
 
-#EXTINF:-1 tvg-id="" tvg-name="Rakuten TV Action Movies Spain (1080p)" tvg-logo="https://i.imgur.com/Meew6eX.png" group-title="Pel·lícules",Rakuten TV Action Movies Spain (1080p)
-https://a9c57ec7ec5e4b7daeacc6316a0bb404.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6069/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Rakuten TV Comedy Movies Spain (1080p)" tvg-logo="https://i.imgur.com/Meew6eX.png" group-title="Pel·lícules",Rakuten TV Comedy Movies Spain (1080p)
-https://71db867f03ce4d71a29e92155f07ab87.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6180/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Rakuten TV Top Movies Spain (1080p)" tvg-logo="https://i.imgur.com/Meew6eX.png" group-title="Pel·lícules",Rakuten TV Top Movies Spain (1080p)
-https://ff335120300e4742a2b135ee9a9e7df8.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5983/master.m3u8
+
+
+
 #EXTINF:-1 tvg-id="" tvg-name="Sol Música (720p)" tvg-logo="https://i.imgur.com/rbJrmPw.png" group-title="Música",Sol Música (720p)
 https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8
 
@@ -436,10 +425,6 @@ https://ocko-live.ssl.cdn.cra.cz/channels/ocko_gold/playlist/cze/live_hq.m3u8
 
 # #EXTINF:-1 tvg-id="" tvg-name="Sport5" tvg-logo="https://i.ibb.co/Yc5Yf1q/sport5il.png" group-title="Esport",Sport5
 # https://rgelive.akamaized.net/hls/live/2043151/radiolive/playlist.m3u8
-
-#EXTINF:-1 tvg-id="" tvg-name="BEIN SPORT EXTRA Ñ 🇪🇸" tvg-logo=""  group-title="Esport",BEIN SPORT EXTRA Ñ 🇪🇸
-https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/bein-sports-xtra-en-espanol/playlist.m3u8
-
 
 #EXTINF:-1 tvg-id="" tvg-name="AYM SPORT" tvg-logo="https://pbs.twimg.com/profile_images/2014443059170189312/YAQSLtyI_400x400.jpg" group-title="Pel·lícules",AYM SPORT
 https://aym-as.otteravision.com/aym/as/as_720p_high.m3u8
@@ -477,41 +462,14 @@ http://45.228.234.30:16000/play/a01i/index.m3u8
 #EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1468225468642074629/k-33_Lq2_400x400.png",History HD
 http://45.228.234.30:16000/play/a011/index.m3u8
 
-#EXTINF:-1 tvg-id="SkySport" tvg-logo="https://pbs.twimg.com/profile_images/1668961707216052229/yXaaaA_k_400x400.jpg" group-title="Esport",SKY SPORTS LALIGA 1 🇲🇽
-http://190.92.10.66:4000/play/a001/index.m3u8
 
-#EXTINF:-1 tvg-id="SkySport" tvg-logo="https://pbs.twimg.com/profile_images/1668961707216052229/yXaaaA_k_400x400.jpg" group-title="Esport",SKY SPORTS LALIGA 🇲🇽
-http://181.78.105.146:2000/play/a08m/index.m3u8
-#EXTINF:-1 tvg-id="SkySport" tvg-logo="https://pbs.twimg.com/profile_images/1668961707216052229/yXaaaA_k_400x400.jpg" group-title="Esport",SKY SPORTS LALIGA 🇲🇽
-http://181.78.109.49:8000/play/a06r/index.m3u8
-#EXTINF:-1 tvg-id="SkySport" tvg-logo="https://pbs.twimg.com/profile_images/1668961707216052229/yXaaaA_k_400x400.jpg"  group-title="Esport",SKY SPORTS LALIGA 🇲🇽
-http://181.78.105.146:8800/play/a07h/index.m3u8
+
 
 #EXTINF:-1 tvg-id="SkySport" tvg-logo="https://pbs.twimg.com/profile_images/1668961707216052229/yXaaaA_k_400x400.jpg" group-title="Esport",SKY SPORTS LA LIGA
 http://45.228.234.30:16000/play/a03h/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/2022604804363620353/UWp-_eRi_400x400.jpg" group-title="Esport",TNT Sports 1 UK
 http://kstv.us:8080/4VUyfZBQzk/95104974615/47850
-
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/2022604804363620353/UWp-_eRi_400x400.jpg" group-title="Esport",TNT Sports 2 UK
-http://kstv.us:8080/4VUyfZBQzk/95104974615/47851
-
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/2022604804363620353/UWp-_eRi_400x400.jpg" group-title="Esport",TNT Sports 3 UK
-http://kstv.us:8080/4VUyfZBQzk/95104974615/47852
-
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/2022604804363620353/UWp-_eRi_400x400.jpg" group-title="Esport",TNT Sports 4 UK
-http://kstv.us:8080/4VUyfZBQzk/95104974615/47853
-
-
-
-#EXTINF:-1 tvg-id="LaLigaHypermotion.es@SD" tvg-logo="" group-title="Esport",LaLiga Hypermotion (1080p)
-http://latam-cache-sv2-cdn.latamlive.net/LA_LIGA_SMARTBANK_IP_ENC_LIVE/index.m3u8
-
-#EXTINF:-1 tvg-id="LaLigaTV.es@SD" tvg-logo="https://i.imgur.com/ilay5Jr.png" group-title="Esport",LaLiga TV
-http://162.19.255.233:8080/play/UNbAl57p9hXZClOu56FCTZID4SFOqZLZ81NguVP-JxM/m3u8
-
-#EXTINF:-1 group-title="Pel·lícules",HBO Family
-https://fl1.moveonjoy.com/HBO_FAMILY/index.m3u8
 
 
 #EXTINF:-1 group-title="Pel·lícules",Cinevault Westerns (540p)
@@ -520,16 +478,14 @@ https://gsn-cinevault-westerns-2-us.roku.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="Pel·lícules",Mix Hollywood (1080p)
 https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8
 
-#EXTINF:-1 group-title="Pel·lícules",Hollywood
-https://jmp2.uk/plex-64305451fc3be5947773c339-66be944f8711311880995280.m3u8
+
 
 #EXTINF:-1 group-title="Pel·lícules",MovieSphere
 https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Pel·lícules",MovieSphere.
 https://moviesphereuk-samsunguk.amagi.tv/1080p-vtt/index.m3u8
 
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/2033574238146445312/x-fqejj2.jpg" group-title="Pel·lícules",Miramax
-https://linear-798.frequency.stream/mt/plex/798/hls/master/playlist.m3u8
+
 
 #EXTINF:-1 group-title="Pel·lícules",Todo Cine (1080p)
 https://aegis-cloudfront-1.tubi.video/be9224ff-0bff-440d-aa84-40afcb2150b5/playlist.m3u8
@@ -537,8 +493,6 @@ https://aegis-cloudfront-1.tubi.video/be9224ff-0bff-440d-aa84-40afcb2150b5/playl
 #EXTINF:-1 group-title="Pel·lícules",Scream In
 https://amg00711-zylo-amg00711c6-plex-us-935.playouts.now.amagi.tv/zylo-Screamin-lg/playlist.m3u8
 
-#EXTINF:-1 group-title="Pel·lícules",Tele Novela TV
-https://stormcast-telenovelatv-1-fr.samsung.wurl.tv/playlist.m3u8
 
 #EXTINF:-1 group-title="Pel·lícules",IU TV HD
 https://imagenuniversaltv.net:3771/hybrid/play.m3u8?DVR0
@@ -562,30 +516,12 @@ https://ztnr.rtve.es/ztnr/5466990.m3u8
 https://5940924978228.streamlock.net/8009/ngrp:8009_all/playlist.m3u8
 
 
-#EXTINF:-1 group-title="Pel·lícules",MBC Movies Action
-https://shls-live-enc.edgenextcdn.net/out/v1/46079e838e65490c8299f902a7731168/index.m3u8
 
-#EXTINF:-1 group-title="General",Spooky Nights
-https://shls-live-enc.edgenextcdn.net/out/v1/18cffab0757d448ca6c1a686d330b346/index.m3u8
+
+
 
 #EXTINF:-1 group-title="General",Porto Canal
 https://pull-live-156-1.global.ssl.fastly.net/pc5865dc25400thmb-ea6bf03b14fa318f7133/smil:pc1-jhrgyuoqe5865db-68tkgb14fa318f7133f03.smil/playlist.m3u8
-
-#EXTINF:-1 group-title="General",TF1
-https://raw.githubusercontent.com/mikekaprielian/rtnaodhor93n398/main/fr/videotf1.m3u8
-
-#EXTINF:-1 group-title="General",TF1 Séries Films
-https://viamotionhsi.netplus.ch/live/eds/hd1/browser-HLS8/hd1.m3u8
-
-#EXTINF:-1 group-title="General",TFX
-https://viamotionhsi.netplus.ch/live/eds/nt1/browser-HLS8/nt1.m3u8
-
-#EXTINF:-1 group-title="General",SRF zwei (1080p)
-https://viamotionhsi.netplus.ch/live/eds/srf2hd/browser-HLS8/srf2hd.m3u8
-
-#EXTINF:-1 group-title="General",Canal+ (1080p)
-https://viamotionhsi.netplus.ch/live/eds/canalplusclair/browser-HLS8/canalplusclair.m3u8
-
 
 #EXTINF:-1 group-title="Esport",MLB Network
 https://d1yqxv6gx128ca.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mmpgjr4zitcp0/playlist.m3u8
@@ -593,22 +529,12 @@ https://d1yqxv6gx128ca.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 #EXTINF:-1 group-title="Esport",NBC Sports
 https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8
 
-#EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
-https://tx2.nexgen.bz:4000/CTI_SPORT1/index.m3u8
-#EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
-https://tx2.nexgen.bz:4000/CTI_SPORT2/index.m3u8
-#EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
-https://tx2.nexgen.bz:4000/CTI_SPORT3/index.m3u8
-#EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
-https://tx2.nexgen.bz:4000/CTI_SPORT4/index.m3u8
-#EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
-https://tx3.nexgen.bz:4000/CTI_SPORT5/index.m3u8
+
 #EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
 https://tx4.nexgen.bz:4000/CTI_SPORT6/index.m3u8
 #EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
 https://tx4.nexgen.bz:4000/CTI_SPORT7/index.m3u8
-#EXTINF:-1 group-title="Esport",Nexgen Sports 1-8
-https://tx3.nexgen.bz:4000/CTI_SPORT8/index.m3u8
+
 
 #EXTINF:-1 group-title="Esport",NFL
 https://tx2.nexgen.bz:4000/NFL/index.m3u8
@@ -618,8 +544,6 @@ https://starsportshindiii.pages.dev/720p.m3u8
 
 #EXTINF:-1 group-title="General",TeleselvaPerú
 https://7.innovatestream.pe:19360/tvnoticiassatipo/tvnoticiassatipo.m3u8
-#EXTINF:-1 group-title="Esport",BEIN SPORT 2
-https://live20.bozztv.com/akamaissh101/ssh101/vipmixflix/chunks.m3u8
 
 #EXTINF:-1 group-title="Esport",Bahrain Sports 1
 https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
@@ -633,11 +557,7 @@ https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
 #EXTINF:-1 group-title="Esport",Kuwait TV Sports
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
 
-#EXTINF:-1 group-title="Esport",Claro Sports
-https://jmp2.uk/plu-6320d2755e54db000783fd87.m3u8PERSA
 
-#EXTINF:-1 group-title="Esport",DyN SPORTS MIX
-https://jmp2.uk/plu-6866525c8a412a0e95c438b4.m3u8
 
 #EXTINF:-1 tvg-id="plex.tv.Stories.by.AMC.plex.us" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4a/AMC%2B_logo.png" group-title="Entreteniment",Stories by AMC
 https://amc-amcpresents-1-us.xumo.wurl.tv/playlist.m3u8
@@ -645,17 +565,10 @@ https://amc-amcpresents-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="Cinemax.us" group-title="USA",Cinemax
 http://23.237.104.106:8080/USA_CINEMAX/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="ComedyCentral.us" group-title="USA",Comedy Central
-http://23.237.104.106:8080/USA_COMEDY_CENTRAL/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="CookingChannel.us" group-title="USA",Cooking Channel
-http://23.237.104.106:8080/USA_COOKING/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="DestinationAmerica.us" group-title="USA",Destination America
 http://23.237.104.106:8080/USA_DESTINATION_AMERICA/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="Discovery.us" group-title="USA",Discovery Channel
-http://23.237.104.106:8080/USA_DISCOVERY/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="E.us" group-title="USA",E! Entertainment Television
 http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
@@ -663,8 +576,6 @@ http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="FoodNetwork.us" group-title="USA",Food Network
 http://23.237.104.106:8080/USA_FOOD_NETWORK/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="FXX" tvg-logo="https://pbs.twimg.com/profile_images/378800000564943584/6ccfcea7e2e6a383275e2cc72610ab6c_400x400.png" group-title="General", FXX
-http://23.237.104.106:8080/USA_FX/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="IFC.us" group-title="USA",IFC
 http://23.237.104.106:8080/USA_IFC/tracks-v1a1/mono.m3u8
@@ -672,14 +583,10 @@ http://23.237.104.106:8080/USA_IFC/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="MoreMax.us" group-title="USA",MoreMax
 http://23.237.104.106:8080/USA_MOREMAX/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="MSG.us" group-title="USA",MSG
-http://23.237.104.106:8080/USA_MSG/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="MTV.us" group-title="USA",MTV USA
 http://23.237.104.106:8080/USA_MTV/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="MTVLive.us" group-title="USA",MTV LIVE USA
-http://23.237.104.106:8080/USA_MTV_LIVE/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="NatGeo.us" group-title="USA",National Geographic
 http://23.237.104.106:8080/USA_NAT_GEO/tracks-v1a1/mono.m3u8
@@ -687,8 +594,6 @@ http://23.237.104.106:8080/USA_NAT_GEO/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="ParamountNetwork.us" group-title="USA",Paramount Network
 http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="StarzCinema.us" group-title="USA" tvg-logo="http://primestreamstv.com/logos/STARZ%20Cinema.png",Starz Cinema
-http://23.237.104.106:8080/USA_STARZ_CINEMA/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="StarzComedy.us" group-title="USA",Starz Comedy
 http://23.237.104.106:8080/USA_STARZ_COMEDY/tracks-v1a1/mono.m3u8
@@ -696,8 +601,6 @@ http://23.237.104.106:8080/USA_STARZ_COMEDY/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="Syfy.us" group-title="USA",Syfy
 http://23.237.104.106:8080/USA_SYFY/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="TruTV.us" group-title="USA",TruTV
-http://23.237.104.106:8080/USA_TRUTV/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="VH1.us" group-title="USA",VH1
 http://23.237.104.106:8080/USA_VH1/tracks-v1a1/mono.m3u8
@@ -705,34 +608,15 @@ http://23.237.104.106:8080/USA_VH1/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="ViceTV.us" group-title="USA",Showtime Family
 http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="WGN.us" group-title="USA",WGN
-http://23.237.104.106:8080/USA_WGN/tracks-v1a1/mono.m3u8
-
-#EXTUBF:0 tvg-id="New EPG" tvg-logo="New Logo" tvg-name="Wellbeing TV | (TizTV)"  group-title="General",Wellbeing TV
-https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01255-secomcofites-my-myzen-en-plex/playlist.m3u8
-
-
-#EXTINF:-1 tvg-id="Nickelodeon" group-title="General", Nickelodeon
-http://23.237.104.106:8080/USA_NICKELODEON/tracks-v1a1/mono.m3u8
-
 #EXTINF:-1 tvg-id="Dateline" group-title="General", Dateline
 https://dz59iptwz5rxs.cloudfront.net/live/master_6.m3u8
 
 #EXTINF:-1 tvg-id="yahoo F" group-title="General", Yahoo F
 https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
 
-#EXTINF:-1 tvg-id="QVC UK" group-title="General", QVC UK
-https://qvcuk-live.akamaized.net/hls/live/2097112/qvc/1/1.m3u8
-
-
-#EXTINF:-1 tvg-id="BBC TWO" group-title="General", BBC TWO
-https://0145451975a64b35866170fd2e8fa486.mediatailor.eu-west-1.amazonaws.com/v1/manifest/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5987/52449019-c378-4e85-b20e-1f51e0d5bb4a/4.m3u8
 
 #EXTINF:-1 tvg-id="CNN international" group-title="General", CNN international
 https://ds2c506obo7m8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/index.m3u8
-
-#EXTINF:-1 tvg-id="CNN brazil" group-title="General", CNN Brazil
-https://d25usgadhphvwi.cloudfront.net/hls/main.m3u8
 
 #EXTINF:-1 tvg-id="BBC NEWS" group-title="General", BBC NEWS
 https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv8/b=827008/a=pa4/b=128000/main.m3u8
@@ -754,17 +638,13 @@ http://23.237.104.106:8080/USA_NAT_GEO_WILD/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="WE TV" group-title="General", WE TV
 http://23.237.104.106:8080/USA_WE_TV/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="TLC" group-title="General", TLC
-http://79.127.238.228:14433
 
-#EXTINF:-1 tvg-id="E" group-title="General", E
+#EXTINF:-1 tvg-id="E" group-title="General", E USA_E
 http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="FOOD_NETWORK" group-title="Cooking", FOOD_NETWORK
 http://23.237.104.106:8080/USA_FOOD_NETWORK/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="outdoor channel" group-title="General", outdoor channel
-https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00718-outdoorchannela-outdoortvnz-samsungnz/playlist.m3u8
 
 #EXTINF:-1 tvg-id="wild tv" group-title="General", wild tv
 https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476/variant/22100055.m3u8
@@ -772,20 +652,12 @@ https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476/variant/221000
 #EXTINF:-1 tvg-id="HLN" group-title="General", HLN
 http://23.237.104.106:8080/USA_HLN/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="TBS" group-title="General", TBS
-http://41.205.93.154/TBS/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="ANIMALPLANET" group-title="General", ANIMALPLANET
 http://41.205.93.154/ANIMALPLANET/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="BRAVO" group-title="General" tvg-logo="https://pbs.twimg.com/profile_images/1993442076155932674/QEycHSf__400x400.jpg", BRAVO
 http://41.205.93.154/BRAVO/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="HBO ZONE" group-title="General", HBO ZONE
-http://23.237.104.106:8080/USA_HBO_ZONE/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="LIFETIME" group-title="General", LIFETIME
-http://41.205.93.154/LIFETIME/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="Womens_Sports_Network" group-title="General", Womens_Sports_Network
 https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network480.m3u8
@@ -796,32 +668,11 @@ http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="TMC" group-title="General", USA_SHOWTIME_FAMILY
 http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8 
 
-#EXTINF:-1 tvg-id="Cinemax.us" group-title="USA",Cinemax
-http://23.237.104.106:8080/USA_CINEMAX/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="DISNEY_XD" group-title="Dibuixos", DISNEY_XD
-http://23.237.104.106:8080/USA_DISNEY_XD/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="DISNEY_JUNIOR" group-title="Dibuixos", DISNEY_JUNIOR
-http://23.237.104.106:8080/USA_DISNEY_JUNIOR/tracks-v1a1/mono.m3u8
-
 #EXTINF:-1 tvg-id="Global News" group-title="General" tvg-logo="https://pbs.twimg.com/profile_images/1580227290952335360/Ew3OQkOi_400x400.jpg", Global News
 https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8
 
 #EXTINF:-1 tvg-id="WGN.us" group-title="UK" tvg-logo="https://pbs.twimg.com/profile_images/2029135026709749760/N1Hw5eEr_400x400.jpg", BBC Earth
 https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8
-
-#EXTINF:-1 tvg-id="fox" group-title="General" tvg-logo="https://pbs.twimg.com/profile_images/1988819657243996160/qViUOShO_400x400.jpg" group-title="General",FOX DEPORTES
-http://23.237.104.106:8080/USA_FOX_DEPORTES/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="FXX" tvg-logo="https://pbs.twimg.com/profile_images/378800000564943584/6ccfcea7e2e6a383275e2cc72610ab6c_400x400.png" group-title="General", FXX
-http://23.237.104.106:8080/USA_FXX/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="FX" tvg-logo="https://pbs.twimg.com/profile_images/1715419203610857472/W2ZpsXbt_400x400.jpg" group-title="General", FX
-http://23.237.104.106:8080/USA_FX/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="AmericasNextTopModel.de@ES" tvg-logo="https://images.pluto.tv/channels/686cd84603ad75cfd132d672/colorLogoPNG_1751963785234.png" group-title="Entreteniment",America's Next Top Model
-https://jmp2.uk/plu-686cd84603ad75cfd132d672.m3u8
 
 #EXTINF:-1 tvg-id="BBC" tvg-logo="https://m.media-amazon.com/images/G/01/LCXO_Station_Logos/BBCSeries_white_logo._SL500_FMpng_.png",BBC Atlantis
 https://jmp2.uk/plu-60dafb9a0df1ba000758d37b.m3u8
@@ -829,12 +680,7 @@ https://jmp2.uk/plu-60dafb9a0df1ba000758d37b.m3u8
 #EXTINF:-1 tvg-id="BBC Series.es" tvg-logo="https://m.media-amazon.com/images/G/01/LCXO_Station_Logos/BBCSeries_white_logo._SL500_FMpng_.png",BBC Series
 https://amg00793-amg00793c40-rakuten-es-5444.playouts.now.amagi.tv/playlist.m3u8
 
-# #EXTINF:-1 tvg-id="LigadeCampeonesporMovistarPlusPlus.es@SD" tvg-logo="" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 VLC/3.0.21 LibVLC/3.0.21" group-title="Esport",Liga de Campeones por Movistar Plus+
-# #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 VLC/3.0.21 LibVLC/3.0.21
-# https://7nyaler.streamhostingcdn.top/stream/36/index.m3u8
 
-
-http://themyst.icu:826/SourPatchKid/nlnE4DVQUs/38459
 #EXTINF:-1 tvg-ID="" tvg-name="BEIN SPORTS 1 (Australia)" tvg-logo="http://primestreamstv.com/logos/BeIN%20Sports%201%20HD.png" group-title="SPORTS NETWORKS",BEIN SPORTS 1 (Australia)
 http://themyst.icu:826/SourPatchKid/nlnE4DVQUs/107806
 #EXTINF:-1 tvg-ID="" tvg-name="BEIN SPORTS 2 (Australia)" tvg-logo="https://is3-ssl.mzstatic.com/image/thumb/Purple113/v4/90/43/98/904398d9-bf56-dbf6-dd0a-b716b8316566/AppIcon-0-0-1x_U007emarketing-0-0-0-10-0-0-85-220.png/246x0w.png" group-title="SPORTS NETWORKS",BEIN SPORTS 2 (Australia)
