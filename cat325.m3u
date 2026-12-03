@@ -313,6 +313,8 @@ https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/live/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="KTO (404p) [Not 24/7]" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO (404p) [Not 24/7]
 https://livekto.akamaized.net/hls/live/20000018/ktotv/08.m3u8
 
+#EXTINF:-1 tvg-id="" tvg-name="KTO TV" tvg-logo="https://i.imgur.com/EY6TsdV.png" group-title="Religious",KTO TV
+https://xarxa-1.github.io/Xarxa-1/ktotv.m3u8
 #EXTINF:-1 tvg-name="BeJoy.Kids" tvg-logo="https://i.imgur.com/zuR9Go5.png" tvg-id="BeJoyKids.it" tvg-chno="247" tvg-country="IT" group-title="Religious",BeJoy.Kids
 https://stream.paroledivita.org/bejoy.m3u8
 
