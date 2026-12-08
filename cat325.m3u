@@ -1,6 +1,6 @@
 @ #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/EPG_dobleM.xml"
 
-#EXTM3U url-tvg=" https://raw.githubusercontent.com/Xarxa-1/3CATEPG/refs/heads/main/output/epg.xml , https://raw.githubusercontent.com/Xarxa-1/epgxarxa-/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/STARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/MULTISTARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/VERDI/refs/heads/main/epg.xml , https://epg.programadorx.cl/mdiaz/gratis.xml , https://raw.githubusercontent.com/doms9/iptv/refs/heads/default/M3U8/TV.xml , https://www.open-epg.com/files/spain1.xml , https://www.open-epg.com/files/spain2.xml , https://www.open-epg.com/files/spain3.xml , https://www.open-epg.com/files/colombia2.xml "
+#EXTM3U url-tvg=" https://raw.githubusercontent.com/Xarxa-1/3CATEPG/refs/heads/main/output/epg.xml , https://raw.githubusercontent.com/Xarxa-1/epgxarxa-/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/STARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/MULTISTARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/VERDI/refs/heads/main/epg.xml , https://epg.programadorx.cl/mdiaz/gratis.xml , https://raw.githubusercontent.com/doms9/iptv/refs/heads/default/M3U8/TV.xml , https://www.open-epg.com/files/colombia2.xml "
 
 
 
@@ -170,6 +170,11 @@ https://bein-xtra-bein.amagi.tv/playlist.m3u8
 
 #EXTINF:-1 group-title="Entreteniment" tvg-id="Bravo.USA.-.Eastern.Feed.us" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10057_dark_360w_270h.png" tvg-name="BRAVO",BRAVO
 http://41.205.93.154/BRAVO/index.m3u8
+
+
+#EXTINF:-1 tvg-id="BTV.TV" tvg-logo="https://img.beteve.cat/wp-content/uploads/2025/07/icona-push-2025-07-01.png" tvg-name:"Betevé"  group-title="Catalunya" , betevé 
+https://cdnapisec.kaltura.com/p/2346171/sp/234617100/playManifest/entryId/1_vfibi2fe/protocol/https/format/applehttp/a.m3u8?referrer=aHR0cHM6Ly9iZXRldmUuY2F0
+
 
 #EXTINF:-1 tvg-id="" tvg-name="3CATe1" tvg-logo="https://graph.facebook.com/som3Cat/picture?width=200&height=200" group-title="Catalunya",3CATe1
 https://directes-tv-cat.3catdirectes.cat/live-origin/oca1-hls/master.m3u8
