@@ -1,6 +1,6 @@
 @ #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/EPG_dobleM.xml"
 
-#EXTM3U url-tvg=" https://raw.githubusercontent.com/Xarxa-1/3CATEPG/refs/heads/main/output/epg.xml , https://raw.githubusercontent.com/Xarxa-1/epgxarxa-/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/STARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/MULTISTARZEPG/refs/heads/main/epg.xml , https://www.open-epg.com/files/spain1.xml , https://www.open-epg.com/files/spain2.xml , https://www.open-epg.com/files/colombia2.xml , https://raw.githubusercontent.com/Xarxa-1/VERDI/refs/heads/main/epg.xml , https://www.open-epg.com/files/spain3.xml ,   https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz , https://epgshare01.online/epgshare01/epg_ripper_US1.xml.gz , https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/all.xml.gz , https://epg.programadorx.cl/mdiaz/gratis.xml , https://raw.githubusercontent.com/doms9/iptv/refs/heads/default/M3U8/TV.xml"
+#EXTM3U url-tvg=" https://raw.githubusercontent.com/Xarxa-1/3CATEPG/refs/heads/main/output/epg.xml , https://raw.githubusercontent.com/Xarxa-1/epgxarxa-/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/STARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/MULTISTARZEPG/refs/heads/main/epg.xml , https://raw.githubusercontent.com/Xarxa-1/VERDI/refs/heads/main/epg.xml , https://epg.programadorx.cl/mdiaz/gratis.xml , https://raw.githubusercontent.com/doms9/iptv/refs/heads/default/M3U8/TV.xml "
 
 
 
