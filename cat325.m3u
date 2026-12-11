@@ -581,7 +581,7 @@ http://23.237.104.106:8080/USA_DESTINATION_AMERICA/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="E.us" group-title="USA",E! Entertainment Television
 http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="FoodNetwork.us" group-title="USA",Food Network
+#EXTINF:-1 tvg-id="FoodNetwork.us" group-title="Cooking",Food Network
 http://23.237.104.106:8080/USA_FOOD_NETWORK/tracks-v1a1/mono.m3u8
 
 
@@ -3069,11 +3069,15 @@ http://23.237.104.106:8080/USA_VICETV/index.m3u8
 #EXTINF:-1  tvg-id="WE.tv.HD.us2" tvg-name="WE tv" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s59296_dark_360w_270h.png" group-title="Entreteniment",WE tv
 http://23.237.104.106:8080/USA_WE_TV/index.m3u8
 #EXTINF:-1 tvg-id="Weather.Nation.TV.HD.us2" tvg-name="WeatherNation" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s72413_dark_360w_270h.png" group-title="Notícies",WeatherNation
-https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
-#EXTINF:-1 ttvg-id="plex.tv.Yahoo.Finance.plex" tvg-name="Yahoo Finance" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s147894_dark_360w_270h.png" group-title="Notícies",Yahoo Finance
+https://d2ferbiwcx1539.cloudfront.net/v1/master/322c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
+#EXTINF:-1 tvg-id="plex.tv.Yahoo.Finance.plex" tvg-name="Yahoo Finance" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s147894_dark_360w_270h.png" group-title="Notícies",Yahoo Finance
 https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="Yes.Network.us2" tvg-name="YES Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s30017_dark_360w_270h.png" group-title="Esport",YES Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
+
+
+#EXTINF:-1 tvg-id="JamieOliverChannel" group-title="Cooking",Jamie Oliver Channel
+https://jamieoliver-xumo.amagi.tv/playlist.m3u8
 
 #EXTINF:-1 tvg-id="0" tvg-name="Càmares0" tvg-logo="https://i.imgur.com/zXy2kbe.png" group-title="Catalunya",Càmares
 https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8
