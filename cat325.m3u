@@ -2068,18 +2068,12 @@ https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="Yes.Network.us2" tvg-name="YES Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s30017_dark_360w_270h.png" group-title="Esport",YES Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
 
-
-
-
-
-
-*************************************************************
-#EXTINF:-1 tvg-id="",00s Replay
+#EXTINF:-1 tvg-id="Replay",00s Replay
 https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8
 
-#EXTINF:-1 tvg-id="",HALLMARK
+#EXTINF:-1 tvg-id="HALLMARK",HALLMARK
 http://41.205.93.154/HALLMARK/index.m3u8
-#EXTINF:-1 tvg-id="",Disney Argentina
+#EXTINF:-1 tvg-id="Disney",Disney Argentina
 http://190.128.214.97:64333/play/a02g/index.m3u8
 #EXTINF:-1 tvg-id="",Music Top Argentina
 http://190.128.214.97:64333/play/a06o/index.m3u
@@ -3071,15 +3065,15 @@ http://23.237.104.106:8080/USA_VICETV/index.m3u8
 http://23.237.104.106:8080/USA_WE_TV/index.m3u8
 #EXTINF:-1 tvg-id="Weather.Nation.TV.HD.us2" tvg-name="WeatherNation" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s72413_dark_360w_270h.png" group-title="Notícies",WeatherNation
 https://d2ferbiwcx1539.cloudfront.net/v1/master/322c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
+
 #EXTINF:-1 tvg-id="plex.tv.Yahoo.Finance.plex" tvg-name="Yahoo Finance" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s147894_dark_360w_270h.png" group-title="Notícies",Yahoo Finance
 https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
+
 #EXTINF:-1 tvg-id="Yes.Network.us2" tvg-name="YES Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s30017_dark_360w_270h.png" group-title="Esport",YES Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
 
-
-#EXTINF:-1 tvg-id="JamieOliverChannel" group-title="Cooking" tvg-logo="https://pbs.twimg.com/profile_images/1785264843961856000/vt3T9Csu_200x200.jpg",Jamie Oliver Channel
+#EXTINF:-1 tvg-id="JamieOliverChannel" group-title="Cooking" tvg-logo="https://iconape.com/wp-content/files/ty/92956/png/recipe-by-jamie-oliver.png",Jamie Oliver Channel
 https://jamieoliver-xumo.amagi.tv/playlist.m3u8
 
 #EXTINF:-1 tvg-id="0" tvg-name="Càmares0" tvg-logo="https://i.imgur.com/zXy2kbe.png" group-title="Catalunya",Càmares
 https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8
-
