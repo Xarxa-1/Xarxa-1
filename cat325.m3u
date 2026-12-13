@@ -3069,6 +3069,14 @@ https://d2ferbiwcx1539.cloudfront.net/v1/master/322c60a815c199d9c0ef36c5b73da68a
 #EXTINF:-1 tvg-id="plex.tv.Yahoo.Finance.plex" tvg-name="Yahoo Finance" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s147894_dark_360w_270h.png" group-title="Notícies",Yahoo Finance
 https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
 
+
+#EXTINF:-1 tvg-id="0" tvg-name="FashionTV" tvg-logo="" group-title="Design",FashionTV
+https://amg01546-amg01546c1-rakuten-gb-9592.playouts.now.amagi.tv/playlist.m3u8
+
+#EXTINF:-1 tvg-id="0" tvg-name="Fashion" tvg-logo="" group-title="Design",Fashion
+https://ftv1.b-cdn.net/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/video_10801920_p_0.m3u8
+
+
 #EXTINF:-1 tvg-id="Yes.Network.us2" tvg-name="YES Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s30017_dark_360w_270h.png" group-title="Esport",YES Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
 
