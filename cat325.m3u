@@ -627,7 +627,7 @@ http://23.237.104.106:8080/USA_SYFY/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="VH1.us" group-title="USA",VH1
 http://23.237.104.106:8080/USA_VH1/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="ViceTV.us" group-title="USA",Showtime Family
+#EXTINF:-1 tvg-id="ShowtimeFamily.us" group-title="USA",Showtime Family
 http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="Dateline" group-title="General", Dateline
@@ -837,9 +837,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlint
 
 #EXTINF:-1 tvg-id="VH1.HD.us" tvg-name="VH1" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s11218_dark_360w_270h.png" group-title="Entreteniment",VH1
 http://23.237.104.106:8080/USA_VH1/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1  tvg-id="Vice.HD.us" tvg-name="Vice TV" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s18822_dark_360w_270h.png" group-title="Entreteniment",Vice TV
-http://23.237.104.106:8080/USA_VICETV/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="WE.tv.HD.us" tvg-name="We Tv" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s16409_dark_360w_270h.png" group-title="Entreteniment",We Tv
 http://23.237.104.106:8080/USA_WE_TV/tracks-v1a1/mono.m3u8
@@ -1100,8 +1097,7 @@ https://jmp2.uk/plu-6452c814939a590008567a3b.m3u8
 https://jmp2.uk/plu-6452c77ed3fdde00080eb3a8.m3u8
 #EXTINF:-1 tvg-id="90sThrowback.us@SD" group-title="Usa J",90s Throwback
 https://jmp2.uk/plu-5f4d86f519358a00072b978e.m3u8
-#EXTINF:-1 tvg-id="" group-title="Usa J",A&E Crime 360 (720p)
-https://jmp2.uk/plu-6000a5a9e767980007b497ca.m3u8
+
 #EXTINF:-1 tvg-id="ABCNewsLive.us@SD" group-title="Usa J",ABC News Live (720p)
 https://jmp2.uk/plu-6508be683a0d700008c534e4.m3u8
 #EXTINF:-1 tvg-id="AcapulcoShore.us@US" group-title="Usa J",Acapulco Shore
@@ -1120,8 +1116,7 @@ https://jmp2.uk/plu-68757c45759366af05b3b199.m3u8
 https://jmp2.uk/plu-5e84f54a82f05300080e6746.m3u8
 #EXTINF:-1 tvg-id="AmericasVoiceNews.us@SD" group-title="Usa J",America's Voice News (720p)
 https://jmp2.uk/plu-5e1f7da4bc7d740009831259.m3u8
-#EXTINF:-1 tvg-id="" group-title="Usa J",American Crimes (720p)
-https://jmp2.uk/plu-65492fc7056b9700088560b5.m3u8
+
 #EXTINF:-1 tvg-id="" group-title="Usa J",Ancient Aliens (720p)
 https://jmp2.uk/plu-6887a8fd8e92b5e0a7244e88.m3u8
 #EXTINF:-1 tvg-id="AnimexHIDIVE.us@SD" group-title="Usa J",ANIME x HIDIVE
@@ -1268,8 +1263,7 @@ https://jmp2.uk/plu-61f33318210549000806a530.m3u8
 https://jmp2.uk/plu-561c5b0dada51f8004c4d855.m3u8
 #EXTINF:-1 tvg-id="ClassicTVComedy.us@SD" group-title="Usa J",Classic TV Comedy
 https://jmp2.uk/plu-5f15e32b297f96000768f928.m3u8
-#EXTINF:-1 tvg-id="ClassicTVCrimeDrama.us@SD" group-title="Usa J",Classic TV Crime Drama
-https://jmp2.uk/plu-61325c4f982acd000723287e.m3u8
+
 #EXTINF:-1 tvg-id="ClassicTVDrama.us@SD" group-title="Usa J",Classic TV Drama
 https://jmp2.uk/plu-5f15e3cccf49290007053c67.m3u8
 #EXTINF:-1 tvg-id="ClassicTVFamilies.us@US" group-title="Usa J",Classic TV: Families
@@ -1298,12 +1292,7 @@ https://jmp2.uk/plu-673249433a61d400087a51ed.m3u8
 https://jmp2.uk/plu-5e1f7e089f23700009d66303.m3u8
 #EXTINF:-1 tvg-id="CourtTV.us@SD" group-title="Usa J",Court TV (720p)
 https://jmp2.uk/plu-5dae0b4841a7d0000938ddbd.m3u8
-#EXTINF:-1 tvg-id="" group-title="Usa J",Crimen (720p)
-https://jmp2.uk/plu-6732499ce40c4a0008bb9894.m3u8
-#EXTINF:-1 tvg-id="CrimenesImperfectos.us@SD" group-title="Usa J",Crímenes imperfectos
-https://jmp2.uk/plu-5e94cd036cc69d0007e8a1ba.m3u8
-#EXTINF:-1 tvg-id="" group-title="Usa J",Criminal Minds
-https://jmp2.uk/plu-65653817c917a5000844bc30.m3u8
+
 #EXTINF:-1 tvg-id="Crunchyroll.us@SD" group-title="Usa J",Crunchyroll (720p)
 https://jmp2.uk/plu-65652f7fc0fc88000883537a.m3u8
 #EXTINF:-1 tvg-id="CSI.us@SD" group-title="Usa J",CSI
@@ -1533,8 +1522,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo
 #EXTINF:-1 tvg-id="Create.us2" tvg-name="Create" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/united-states/create-us.png" group-title="Entreteniment",Create
 https://create.lls.pbs.org/index.m3u8
 
-#EXTINF:-1 tvg-id="Crime.and.Investigation.Network.HD.us2" tvg-name="Crime & Investigation Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s61469_dark_360w_270h.png" group-title="Entreteniment",Crime & Investigation Network
-http://23.237.104.106:8080/USA_CRIME_INVESTIGATION/index.m3u8
 
 #EXTINF:-1 tvg-id="WGN-DT.us_locals1" tvg-name="CW" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s53098_dark_360w_270h.png" group-title="Entreteniment",CW
 http://23.237.104.106:8080/USA_WGN/index.m3u8
@@ -1711,8 +1698,6 @@ https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043
 #EXTINF:-1 tvg-id="ITV1.HD.uk" tvg-name="ITV1" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s24292_dark_360w_270h.png" group-title="Entreteniment",ITV1
 http://176.65.153.4:4004/play/a07n/index.m3u8
 
-#EXTINF:-1 tvg-id="Law.and.Crime.us2" tvg-name="Law & Crime" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0021EGJM.png?w=360&h=270" group-title="Notícies",Law & Crime
-https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8
 
 #EXTINF:-1 tvg-id="Lifetime.HD.us2" tvg-name="Lifetime" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10918_dark_360w_270h.png" group-title="Entreteniment",Lifetime
 #EXTVLCOPT:http-referrer=https://tvnow.st/
@@ -2504,8 +2489,7 @@ https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="Create.us2" tvg-name="Create" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/united-states/create-us.png" group-title="Entreteniment",Create
 https://create.lls.pbs.org/index.m3u8
-#EXTINF:-1 tvg-id="Crime.and.Investigation.Network.HD.us2" tvg-name="Crime & Investigation Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s61469_dark_360w_270h.png" group-title="Entreteniment",Crime & Investigation Network
-http://23.237.104.106:8080/USA_CRIME_INVESTIGATION/index.m3u8
+
 #EXTINF:-1 tvg-id="WGN-DT.us_locals1" tvg-name="CW" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s53098_dark_360w_270h.png" group-title="Entreteniment",CW
 http://23.237.104.106:8080/USA_WGN/index.m3u8
 #EXTINF:-1 tvg-id="Destination.America.HD.us2" tvg-name="Destination America" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s16617_dark_360w_270h.png" group-title="Entreteniment",Destination America
@@ -2560,8 +2544,7 @@ http://23.237.104.106:8080/USA_HLN/index.m3u8
 https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/2cafedb5-9ec8-4103-a8d1-3c3a4aaf4ea3/1.m3u8
 #EXTINF:-1 tvg-id="ITV1.HD.uk" tvg-name="ITV1" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s24292_dark_360w_270h.png" group-title="Entreteniment",ITV1
 http://176.65.153.4:4004/play/a07n/index.m3u8
-#EXTINF:-1 tvg-id="Law.and.Crime.us2" tvg-name="Law & Crime" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0021EGJM.png?w=360&h=270" group-title="Notícies",Law & Crime
-https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8
+
 #EXTINF:-1 tvg-id="MeTV.Toons.us2" tvg-name="MeTV Toons" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s159817_dark_360w_270h.png" group-title="Entreteniment",MeTV Toons
 https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8
 #EXTINF:-1 tvg-id="MGM+.HD.us2" tvg-name="MGM+" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s65669_dark_360w_270h.png" group-title="Entreteniment",MGM+
@@ -2648,8 +2631,7 @@ https://tvsen5.aynaott.com/tsn2/index.m3u8
 https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8
 #EXTINF:-1 tvg-id="VH1.HD.us2" tvg-name="VH1" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s11218_dark_360w_270h.png" group-title="Entreteniment",VH1
 http://23.237.104.106:8080/USA_VH1/index.m3u8
-#EXTINF:-1 tvg-id="Vice.HD.us2" tvg-name="VICE TV" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s18822_dark_360w_270h.png" group-title="Entreteniment",VICE TV
-http://23.237.104.106:8080/USA_VICETV/index.m3u8
+
 #EXTINF:-1  tvg-id="WE.tv.HD.us2" tvg-name="WE tv" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s59296_dark_360w_270h.png" group-title="Entreteniment",WE tv
 http://23.237.104.106:8080/USA_WE_TV/index.m3u8
 #EXTINF:-1 tvg-id="Weather.Nation.TV.HD.us2" tvg-name="WeatherNation" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s72413_dark_360w_270h.png" group-title="Notícies",WeatherNation
@@ -2658,17 +2640,11 @@ https://d2ferbiwcx1539.cloudfront.net/v1/master/322c60a815c199d9c0ef36c5b73da68a
 #EXTINF:-1 tvg-id="plex.tv.Yahoo.Finance.plex" tvg-name="Yahoo Finance" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s147894_dark_360w_270h.png" group-title="Notícies",Yahoo Finance
 https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
 
-
-#EXTINF:-1 tvg-id="0" tvg-name="FashionTV" tvg-logo="" group-title="Design",FashionTV
-https://amg01546-amg01546c1-rakuten-gb-9592.playouts.now.amagi.tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="0" tvg-name="Fashion" tvg-logo="" group-title="Design",Fashion
+#EXTINF:-1 tvg-id="0" tvg-name="Fashion" tvg-logo="" group-title="Design",FashionTV
 https://ftv1.b-cdn.net/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/video_10801920_p_0.m3u8
-
 
 #EXTINF:-1 tvg-id="Yes.Network.us2" tvg-name="YES Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s30017_dark_360w_270h.png" group-title="Esport",YES Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
-
 
 #EXTINF:-1 tvg-id="0" tvg-name="Càmares0" tvg-logo="https://i.imgur.com/zXy2kbe.png" group-title="Catalunya",Càmares
 https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8
