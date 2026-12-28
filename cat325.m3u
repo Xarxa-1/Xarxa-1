@@ -41,6 +41,11 @@ https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8
 #EXTINF:-1 tvg-id="La1_CAT.TV" tvg-name="La1.cat" tvg-logo="https://i.imgur.com/1jDS9UC.png" group-title="General",La1 Cat
 https://rtvelivestream.rtve.es/rtvesec/cat/la1_cat_main_dvr.m3u8
 
+#EXTINF:-1 tvg-id="BonDiaTV_CAT.TV" tvg-name="BonDiaTV.cat" tvg-logo="https://i.imgur.com/XaiP3nJ.png" group-title="Catalunya" group-title="Catalunya",BonDiaTV
+https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8
+
+#EXTINF:-1 tvg-id="BTV.TV" tvg-logo="https://img.beteve.cat/wp-content/uploads/2025/07/icona-push-2025-07-01.png" tvg-name:"Betevé"  group-title="Catalunya" , betevé 
+https://cdnapisec.kaltura.com/p/2346171/sp/234617100/playManifest/entryId/1_vfibi2fe/protocol/https/format/applehttp/a.m3u8?referrer=aHR0cHM6Ly9iZXRldmUuY2F0
 
 #EXTINF:-1 tvg-id="Xarxa_TV_Sabadell_Valles.TV" tvg-name="TVSabadell" tvg-logo="negre.jpg" group-title="Catalunya",TVSabadell
 https://ingest1-video.streaming-pro.com/canaltaronja/sabadell/playlist.m3u8
@@ -53,9 +58,6 @@ https://video3.lhdserver.es/empordatv2/live.m3u8
 
 
 
-#EXTINF:-1 tvg-id="BonDiaTV_CAT.TV" tvg-name="BonDiaTV.cat" tvg-logo="https://i.imgur.com/XaiP3nJ.png" group-title="Catalunya" group-title="Catalunya",BonDiaTV
-https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8
-
 #EXTINF:-1 tvg-id="tem1" tvg-logo="https://pbs.twimg.com/profile_images/1463217392490852352/IcRyuUBC_400x400.jpg" group-title="Catalunya" tvg-name="3Cat Verdi Clàssics",Verdi Clàssics
 https://directes-tv-es.3catdirectes.cat/live-content/tem1-hls/master.m3u8
 
@@ -64,9 +66,6 @@ https://daiconnect.com/live/hls/tvup/rt-cv/.m3u8
 
 #EXTINF:-1 tvg-id="24H_CAT.TV" tvg-name="24H.es" tvg-logo="https://i.imgur.com/IUVRm5L.png" group-title="Notícies",24HCat
 https://ztnr.rtve.es/ztnr/1694255.m3u8
-
-#EXTINF:-1 tvg-id="BTV.TV" tvg-logo="https://img.beteve.cat/wp-content/uploads/2025/07/icona-push-2025-07-01.png" tvg-name:"Betevé"  group-title="Catalunya" , betevé 
-https://cdnapisec.kaltura.com/p/2346171/sp/234617100/playManifest/entryId/1_vfibi2fe/protocol/https/format/applehttp/a.m3u8?referrer=aHR0cHM6Ly9iZXRldmUuY2F0
 
 #EXTINF:-1 tvg-id="TVE_STAR.TV" tvg-logo="https://img.emisorasunidas.com/upload/2024/06/17161D504C43426D15100F54594944711F161E18594B45761611.jpg" group-title="General",Star TVE
 https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_720.m3u8
