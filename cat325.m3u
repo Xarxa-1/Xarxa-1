@@ -216,31 +216,31 @@ https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tmintlaus-samsung
 #EXTINF:-1 tvg-id="TastemadeTravel.us@SD" tvg-logo="https://i.imgur.com/8s6aRwv.png" group-title="Cooking",Tastemade Travel [Geo-blocked]
 https://amg00047-tastemade-amg00047c3-cineverse-us-1360.playouts.now.amagi.tv/playlist/amg00047-tastemadefast-tastemadetravel-cineverseus/playlist.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="5fd1419a3b4f4b000773ba85"  tvg-name="Tastemade" tvg-logo="https://images.pluto.tv/channels/5fd1419a3b4f4b000773ba85/colorLogoPNG.png" group-title="Cooking",Tastemade
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade" tvg-logo="https://images.pluto.tv/channels/5fd1419a3b4f4b000773ba85/colorLogoPNG.png" group-title="Cooking",Tastemade1
 https://jmp2.uk/plu-5fd1419a3b4f4b000773ba85.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="5f998c1fc54853000797bacd"  tvg-name="Tastemade" tvg-logo="https://images.pluto.tv/channels/5f998c1fc54853000797bacd/colorLogoPNG_1730999716441.png" group-title="Cooking",Tastemade
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade" tvg-logo="https://images.pluto.tv/channels/5f998c1fc54853000797bacd/colorLogoPNG_1730999716441.png" group-title="Cooking",Tastemade2
 https://jmp2.uk/plu-5f998c1fc54853000797bacd.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="5f998c1fc54853000797bacd"  tvg-name="Tastemade" tvg-logo="https://images.pluto.tv/channels/5f998c1fc54853000797bacd/colorLogoPNG_1730999716441.png" group-title="Cooking",Tastemade
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade" tvg-logo="https://images.pluto.tv/channels/5f998c1fc54853000797bacd/colorLogoPNG_1730999716441.png" group-title="Cooking",Tastemade3
 https://jmp2.uk/plu-5f998c1fc54853000797bacd.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="68b88821e542386ab0bf5bef"  tvg-name="Tastemade Casa" tvg-logo="https://images.pluto.tv/channels/68b88821e542386ab0bf5bef/colorLogoPNG_1759795743690.png" group-title="Cooking",Tastemade Casa
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade Casa" tvg-logo="https://images.pluto.tv/channels/68b88821e542386ab0bf5bef/colorLogoPNG_1759795743690.png" group-title="Cooking",Tastemade Casa
 https://jmp2.uk/plu-68b88821e542386ab0bf5bef.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="68b8875777201ec428d9eaa5"  tvg-name="Tastemade Viagem" tvg-logo="https://images.pluto.tv/channels/68b8875777201ec428d9eaa5/colorLogoPNG_1759784936254.png" group-title="Cooking",Tastemade Viagem
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade Viagem" tvg-logo="https://images.pluto.tv/channels/68b8875777201ec428d9eaa5/colorLogoPNG_1759784936254.png" group-title="Cooking",Tastemade Viagem
 https://jmp2.uk/plu-68b8875777201ec428d9eaa5.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="68b88712e777774982269ce9"  tvg-name="Tastemade Viajes" tvg-logo="https://images.pluto.tv/channels/68b88712e777774982269ce9/colorLogoPNG_1759784097851.png" group-title="Cooking",Tastemade Viajes
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade Viajes" tvg-logo="https://images.pluto.tv/channels/68b88712e777774982269ce9/colorLogoPNG_1759784097851.png" group-title="Cooking",Tastemade Viajes
 https://jmp2.uk/plu-68b88712e777774982269ce9.m3u8
 
-#EXTINF:-1 channel-id="" tvg-id="68b88712e777774982269ce9"  tvg-name="Tastemade Viajes" tvg-logo="https://images.pluto.tv/channels/68b88712e777774982269ce9/colorLogoPNG_1759784097851.png" group-title="Cooking",Tastemade Viajes
+#EXTINF:-1 channel-id="" tvg-id=""  tvg-name="Tastemade Viajes" tvg-logo="https://images.pluto.tv/channels/68b88712e777774982269ce9/colorLogoPNG_1759784097851.png" group-title="Cooking",Tastemade Viajes
 https://jmp2.uk/plu-68b88712e777774982269ce9.m3u8
 
 #EXTINF:-1 tvg-name="Tastemade_Casa_(720p)" group-title="Design",Tastemade_Casa
 https://jmp2.uk/plu-68b88821e542386ab0bf5bef.m3u8
 
-#EXTINF:-1 tvg-name="Tastemade_Smokehouse_(720p)" group-title="Design",Tastemade_Smokehouse_(720p)
+#EXTINF:-1 tvg-name="Tastemade_Smokehouse_(720p)" group-title="Design",Tastemade_Smokehouse
 https://jmp2.uk/plu-68509fe882d704acfc5bacd1.m3u8
 
 #EXTINF:-1 tvg-logo="https://graph.facebook.com/TastemadeEs/picture?width=200&height=200" group-title="Design" tvg-name="Tastemade",Tastemade EN
@@ -272,10 +272,6 @@ https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_1660.m3u8?xtreami
 
 #EXTINF:-1 tvg-name="Squirrel" tvg-logo="https://i.imgur.com/urF0kYA.png" tvg-id="Squirrel.es"  tvg-country="ES" group-title="General",Squirrel
 https://tsw.streamingwebtv24.it:1936/inteccdn1/inteccdn1/playlist.m3u8
-
-#EXTINF:-1 tvg-id="etv.es@SD" tvg-logo="https://i.imgur.com/Waf1SOq.png" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160" group-title="General",ETV Terramar (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160
-https://liveingesta318.cdnmedia.tv/tvetvlive/smil:rtmp01.smil/playlist.m3u8
 
 #EXTINF:-1 tvg-id="" tvg-name="BX1" tvg-logo="https://i.imgur.com/VHAYeqR.png" group-title="Notícies",BX1
 https://59959724487e3.streamlock.net/stream/live/master.m3u8
@@ -1430,19 +1426,7 @@ https://cache0.wonvt.st/live/0sw6uxy1c6ro7z0wmk5ex/master.m3u8
 #EXTINF:-1 tvg-id="E!.Entertainment.Television.HD.us2" tvg-name="E! Entertainment" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10989_dark_360w_270h.png" group-title="Entreteniment",E! Entertainment
 http://23.237.104.106:8080/USA_E/index.m3u8
 
-#EXTINF:-1 tvg-id="ESPN.HD.us2" tvg-name="ESPN" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png" group-title="Esport",ESPN
-http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
 
-#EXTINF:-1 tvg-id="ESPN.Deportes.HD.us2" tvg-name="ESPN Deportes" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s25595_dark_360w_270h.png" group-title="Esport",ESPN Deportes
-http://154.12.107.98:8000/play/a08s
-
-#EXTINF:-1 tvg-id="ESPN2.HD.us2" tvg-name="ESPN2" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s12444_dark_360w_270h.png" group-title="Esport",ESPN2
-http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8
-
-#EXTINF:-1 tvg-id="ESPNEWS.HD.us2" tvg-name="ESPNEWS" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s16485_dark_360w_270h.png" group-title="Esport",ESPNEWS
-#EXTVLCOPT:http-referrer=https://tvnow.st/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36
-https://cache0.wonvt.st/live/1dsqkhk11imr810f285zy/master.m3u8
 
 #EXTINF:-1 tvg-id="Fanduel.Racing.us" tvg-name="FanDuel Racing" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s32258_dark_360w_270h.png" group-title="Esport",FanDuel Racing
 https://d3ehq1uaxory6w.cloudfront.net/out/v1/35c05f080f4e49a4b4eb031b5a14e505/TVG2index_2.m3u8
@@ -1923,40 +1907,7 @@ http://41.205.93.154/HALLMARK/index.m3u8
 http://190.128.214.97:64333/play/a02g/index.m3u8
 #EXTINF:-1 tvg-id="",Music Top Argentina
 http://190.128.214.97:64333/play/a06o/index.m3u
-#EXTINF:-1 tvg-id="" tvg-logo="https://pbs.twimg.com/profile_images/1170690523201527808/FriNRiir_400x400.png",ESPN Argentina
-http://190.128.214.97:64333/play/a02i/index.m3u8
 
-#EXTINF:-1 tvg-id="ESPN.mx" group-title="Esport" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN mx
-http://187.249.105.226:8000/play/a048/index.m3u8
-#EXTINF:-1 tvg-id="ESPN.co" group-title="Esport" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN
-#EXTGRP:Esport
-#EXTVLCOPT:network-caching=1000
-http://181.78.79.131:8000/play/a0s7
-#EXTINF:-1 tvg-id="ESPN 2.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 2 HD
-#EXTGRP:Esport
-#EXTVLCOPT:network-caching=1000
-http://181.78.79.131:8000/play/a0qj
-#EXTINF:-1 tvg-id="ESPN 3.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 3 HD
-#EXTGRP:Esport
-#EXTVLCOPT:network-caching=1000
-http://181.78.79.131:8000/play/a0s6
-#EXTINF:-1 tvg-id="ESPN 4.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 4 HD
-#EXTGRP:Esport
-#EXTVLCOPT:network-caching=1000
-http://181.78.79.131:8000/play/a0s9
-#EXTINF:-1 tvg-id="ESPN 5.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 5 HD
-#EXTGRP:Esport
-#EXTVLCOPT:network-caching=1000
-http://181.78.79.131:8000/play/a0s5
-#EXTINF:-1 tvg-id="ESPN 6.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 6 HD
-#EXTGRP:Esport
-#EXTVLCOPT:network-caching=1000
-http://181.78.79.131:8000/play/a0s3
-#EXTINF:-1 tvg-id="ESPN 7.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 7 HD
-#EXTGRP:Esport
-
-#EXTINF:-1  tvg-logo="http://primestreamstv.com/logos/ESPN2.png" ,Espn Premium
-http://181.78.79.131:8000/play/a0r2
 
 #EXTINF:-1  tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/united-kingdom/sky-sports-action-icon-uk.png" group-title="Esport",Sky Sports Action
 http://stream.bottledesk.net/p/AQNASgYGemc/index.m3u8
@@ -2515,6 +2466,55 @@ https://ftv1.b-cdn.net/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/video
 
 #EXTINF:-1 tvg-id="Yes.Network.us2" tvg-name="YES Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s30017_dark_360w_270h.png" group-title="Esport",YES Network
 http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://pbs.twimg.com/profile_images/1170690523201527808/FriNRiir_400x400.png",ESPN Argentina
+http://190.128.214.97:64333/play/a02i/index.m3u8
+
+#EXTINF:-1 tvg-id="ESPN.mx" group-title="Esport" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN mx
+http://187.249.105.226:8000/play/a048/index.m3u8
+#EXTINF:-1 tvg-id="ESPN.co" group-title="Esport" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN
+#EXTGRP:Esport
+#EXTVLCOPT:network-caching=1000
+http://181.78.79.131:8000/play/a0s7
+#EXTINF:-1 tvg-id="ESPN 2.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 2 HD
+#EXTGRP:Esport
+#EXTVLCOPT:network-caching=1000
+http://181.78.79.131:8000/play/a0qj
+#EXTINF:-1 tvg-id="ESPN 3.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 3 HD
+#EXTGRP:Esport
+#EXTVLCOPT:network-caching=1000
+http://181.78.79.131:8000/play/a0s6
+#EXTINF:-1 tvg-id="ESPN 4.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 4 HD
+#EXTGRP:Esport
+#EXTVLCOPT:network-caching=1000
+http://181.78.79.131:8000/play/a0s9
+#EXTINF:-1 tvg-id="ESPN 5.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 5 HD
+#EXTGRP:Esport
+#EXTVLCOPT:network-caching=1000
+http://181.78.79.131:8000/play/a0s5
+#EXTINF:-1 tvg-id="ESPN 6.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 6 HD
+#EXTGRP:Esport
+#EXTVLCOPT:network-caching=1000
+http://181.78.79.131:8000/play/a0s3
+#EXTINF:-1 tvg-id="ESPN 7.co" group-title="Esport"tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png",ESPN 7 HD
+#EXTGRP:Esport
+
+#EXTINF:-1  tvg-logo="http://primestreamstv.com/logos/ESPN2.png" ,Espn Premium
+http://181.78.79.131:8000/play/a0r2
+
+#EXTINF:-1 tvg-id="ESPN.HD.us2" tvg-name="ESPN" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s10179_dark_360w_270h.png" group-title="Esport",ESPN
+http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
+
+#EXTINF:-1 tvg-id="ESPN.Deportes.HD.us2" tvg-name="ESPN Deportes" tvg-logo="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s25595_dark_360w_270h.png" group-title="Esport",ESPN Deportes
+http://154.12.107.98:8000/play/a08s
+
+#EXTINF:-1 tvg-id="ESPN2.HD.us2" tvg-name="ESPN2" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s12444_dark_360w_270h.png" group-title="Esport",ESPN2
+http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8
+
+#EXTINF:-1 tvg-id="ESPNEWS.HD.us2" tvg-name="ESPNEWS" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s16485_dark_360w_270h.png" group-title="Esport",ESPNEWS
+#EXTVLCOPT:http-referrer=https://tvnow.st/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36
+https://cache0.wonvt.st/live/1dsqkhk11imr810f285zy/master.m3u8
 
 #EXTINF:-1 tvg-id="ESPNU.HD.us2" tvg-name="ESPNU" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s45654_dark_360w_270h.png" group-title="Esport",ESPNU
 http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8
