@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llista de pàgines HTML</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #121722;
+      color: #e8edf5;
+    }
+
+    body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    h1 {
+      color: #fff;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+      padding: 16px;
+      background: #1b2432;
+      border: 1px solid #303b4e;
+      border-radius: 8px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #d5deeb;
+      font-size: 0.9rem;
+    }
+
+    input,
+    select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 9px;
+      color: #e8edf5;
+      background: #121722;
+      border: 1px solid #46536a;
+      border-radius: 5px;
+      font: inherit;
+    }
+
+    li {
+      margin: 12px 0;
+      padding: 14px 16px;
+      background: #1b2432;
+      border: 1px solid #303b4e;
+      border-radius: 8px;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .nom-arxiu {
+      color: #fff;
+    }
+
+    .titol-arxiu {
+      color: #8fc7ff;
+    }
+
+    .detalls {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 6px;
+      color: #b8c3d4;
+      font-size: 0.9rem;
+    }
+
+    #estat {
+      color: #b8c3d4;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Pàgines HTML</h1>
+  <p id="estat">Connectant amb GitHub…</p>
+
+  <section class="controls" aria-label="Filtres i ordenació">
+    <label>
+      Filtra per nom d'arxiu
+      <input id="filtreNom" type="search" placeholder="Ex.: index.html">
+    </label>
+
+    <label>
+      Filtra per títol
+      <input id="filtreTitol" type="search" placeholder="Escriu part del títol">
+    </label>
+
+    <label>
+      Data des de
+      <input id="dataDesDe" type="date">
+    </label>
+
+    <label>
+      Data fins a
+      <input id="dataFinsA" type="date">
+    </label>
+
+    <label>
+      Ordena per
+      <select id="ordenarPer">
+        <option value="nom">Nom d'arxiu</option>
+        <option value="titol">Títol</option>
+        <option value="data">Data de modificació</option>
+      </select>
+    </label>
+
+    <label>
+      Ordre
+      <select id="ordre">
+        <option value="asc">Ascendent (A–Z / més antic primer)</option>
+        <option value="desc">Descendent (Z–A / més recent primer)</option>
+      </select>
+    </label>
+  </section>
+
+  <ul id="llista"></ul>
+
+  <script>
+    const USUARI = "Xarxa-1";
+    const REPOSITORI = "Xarxa-1";
+    const BRANCA = "gh-pages";
+
+    // Deixa-ho buit si els HTML són a l'arrel de gh-pages.
+    // Per a una subcarpeta, escriu el camí, per exemple: "pagines"
+    const PATH_CARPETA = "";
+
+    const estat = document.getElementById("estat");
+    const llista = document.getElementById("llista");
+
+    // Els registres es mostren primer amb el nom del fitxer.
+    // El títol i la data s'hi afegeixen quan es carreguen.
+    let arxius = [];
+
+    function compararText(a, b) {
+      return a.localeCompare(b, "ca", { sensitivity: "base" });
+    }
+
+    function formatData(data) {
+      if (!data) return "";
+
+      return new Date(data).toLocaleDateString("ca-ES", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+    }
+
+    function creaUrlPublica(nomArxiu) {
+      const carpeta = PATH_CARPETA
+        ? PATH_CARPETA.split("/").map(encodeURIComponent).join("/") + "/"
+        : "";
+
+      return `https://xarxa-1.github.io/Xarxa-1/${carpeta}` +
+        encodeURIComponent(nomArxiu);
+    }
+
+    function mostraResultats() {
+      const filtreNom = document
+        .getElementById("filtreNom")
+        .value.trim()
+        .toLocaleLowerCase("ca");
+
+      const filtreTitol = document
+        .getElementById("filtreTitol")
+        .value.trim()
+        .toLocaleLowerCase("ca");
+
+      const dataDesDe = document.getElementById("dataDesDe").value;
+      const dataFinsA = document.getElementById("dataFinsA").value;
+      const ordenarPer = document.getElementById("ordenarPer").value;
+      const ordre = document.getElementById("ordre").value;
+
+      const resultats = arxius.filter(arxiu => {
+        const coincideixNom = arxiu.nom
+          .toLocaleLowerCase("ca")
+          .includes(filtreNom);
+
+        const coincideixTitol = arxiu.titol
+          .toLocaleLowerCase("ca")
+          .includes(filtreTitol);
+
+        // Si s'ha triat un interval de dates, encara no mostrem
+        // els arxius dels quals la data no s'ha carregat.
+        const dataArxiu = arxiu.data
+          ? arxiu.data.slice(0, 10)
+          : "";
+
+        const coincideixDesDe =
+          !dataDesDe || (dataArxiu && dataArxiu >= dataDesDe);
+
+        const coincideixFinsA =
+          !dataFinsA || (dataArxiu && dataArxiu <= dataFinsA);
+
+        return coincideixNom &&
+          coincideixTitol &&
+          coincideixDesDe &&
+          coincideixFinsA;
+      });
+
+      resultats.sort((a, b) => {
+        let comparacio = 0;
+
+        if (ordenarPer === "nom") {
+          comparacio = compararText(a.nom, b.nom);
+        } else if (ordenarPer === "titol") {
+          // Els títols encara no carregats van després dels disponibles.
+          if (!a.titol && b.titol) return 1;
+          if (a.titol && !b.titol) return -1;
+          comparacio = compararText(a.titol || a.nom, b.titol || b.nom);
+        } else if (ordenarPer === "data") {
+          // Les dates no carregades van al final.
+          if (!a.data && b.data) return 1;
+          if (a.data && !b.data) return -1;
+          comparacio = (a.data || "").localeCompare(b.data || "");
+        }
+
+        return ordre === "desc" ? -comparacio : comparacio;
+      });
+
+      llista.replaceChildren();
+
+      for (const arxiu of resultats) {
+        const element = document.createElement("li");
+        const enllac = document.createElement("a");
+        const nom = document.createElement("span");
+
+        enllac.href = creaUrlPublica(arxiu.nom);
+        enllac.target = "_blank";
+        enllac.rel = "noopener noreferrer";
+
+        nom.className = "nom-arxiu";
+        nom.textContent = arxiu.nom;
+        enllac.appendChild(nom);
+
+        if (arxiu.titol) {
+          const titol = document.createElement("span");
+          titol.className = "titol-arxiu";
+          titol.textContent = ` — ${arxiu.titol}`;
+          enllac.appendChild(titol);
+        }
+
+        element.appendChild(enllac);
+
+        const detalls = document.createElement("div");
+        detalls.className = "detalls";
+
+        const dataFormatejada = formatData(arxiu.data);
+        if (dataFormatejada) {
+          const data = document.createElement("span");
+          data.textContent = `Modificat: ${dataFormatejada}`;
+          detalls.appendChild(data);
+        } else if (!arxiu.carregantDetalls) {
+          const senseData = document.createElement("span");
+          senseData.textContent = "Data no disponible";
+          detalls.appendChild(senseData);
+        }
+
+        if (detalls.childNodes.length > 0) {
+          element.appendChild(detalls);
+        }
+
+        llista.appendChild(element);
+      }
+
+      estat.textContent =
+        `Es mostren ${resultats.length} de ${arxius.length} fitxers HTML.` +
+        (arxius.some(arxiu => arxiu.carregantDetalls)
+          ? " Carregant títols i dates en segon pla…"
+          : "");
+    }
+
+    async function carregaDetalls(arxiu) {
+      // Carrega el títol des del fitxer HTML.
+      try {
+        const respostaHtml = await fetch(arxiu.downloadUrl);
+
+        if (respostaHtml.ok) {
+          const contingutHtml = await respostaHtml.text();
+          const documentHtml = new DOMParser().parseFromString(
+            contingutHtml,
+            "text/html"
+          );
+
+          arxiu.titol =
+            documentHtml.querySelector("title")?.textContent.trim() || "";
+        }
+      } catch (error) {
+        console.warn(`No s'ha pogut llegir el títol de ${arxiu.nom}`, error);
+      }
+
+      // Cerca la data de l'últim commit que ha modificat aquest fitxer.
+      try {
+        const commitsUrl =
+          `https://api.github.com/repos/${USUARI}/${REPOSITORI}/commits` +
+          `?path=${encodeURIComponent(arxiu.path)}` +
+          `&sha=${encodeURIComponent(BRANCA)}&per_page=1`;
+
+        const respostaCommits = await fetch(commitsUrl);
+
+        if (respostaCommits.ok) {
+          const commits = await respostaCommits.json();
+          arxiu.data =
+            commits[0]?.commit?.committer?.date ||
+            commits[0]?.commit?.author?.date ||
+            "";
+        }
+      } catch (error) {
+        console.warn(`No s'ha pogut llegir la data de ${arxiu.nom}`, error);
+      }
+
+      arxiu.carregantDetalls = false;
+      mostraResultats();
+    }
+
+    async function carregaHtml() {
+      const rutaApi = PATH_CARPETA
+        ? `/${PATH_CARPETA.split("/").map(encodeURIComponent).join("/")}`
+        : "";
+
+      const apiUrl =
+        `https://api.github.com/repos/${USUARI}/${REPOSITORI}/contents` +
+        `${rutaApi}?ref=${encodeURIComponent(BRANCA)}`;
+
+      try {
+        const resposta = await fetch(apiUrl);
+
+        if (!resposta.ok) {
+          throw new Error(`Error ${resposta.status}: ${await resposta.text()}`);
+        }
+
+        const contingut = await resposta.json();
+        const htmls = contingut
+          .filter(fitxer =>
+            fitxer.type === "file" && /\.html?$/i.test(fitxer.name)
+          )
+          .sort((a, b) => compararText(a.name, b.name));
+
+        if (htmls.length === 0) {
+          estat.textContent =
+            "No s'han trobat fitxers HTML en aquesta carpeta.";
+          return;
+        }
+
+        // Mostra els noms de tots els HTML de seguida.
+        arxius = htmls.map(fitxer => ({
+          nom: fitxer.name,
+          path: fitxer.path,
+          downloadUrl: fitxer.download_url,
+          titol: "",
+          data: "",
+          carregantDetalls: true
+        }));
+
+        mostraResultats();
+
+        // Enriquiment en segon pla, d'un fitxer cada vegada.
+        // Els noms continuen visibles i es poden filtrar o ordenar mentrestant.
+        for (const arxiu of arxius) {
+          await carregaDetalls(arxiu);
+        }
+      } catch (error) {
+        console.error(error);
+        estat.textContent =
+          `No s'ha pogut carregar la carpeta: ${error.message}`;
+      }
+    }
+
+    document
+      .querySelectorAll(".controls input, .controls select")
+      .forEach(control => {
+        control.addEventListener("input", mostraResultats);
+        control.addEventListener("change", mostraResultats);
+      });
+
+    carregaHtml();
+  </script>
+</body>
+</html>
