@@ -593,49 +593,11 @@ http://23.237.104.106:8080/USA_CINEMAX/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="DestinationAmerica.us" group-title="USA",Destination America
 http://23.237.104.106:8080/USA_DESTINATION_AMERICA/tracks-v1a1/mono.m3u8
 
-
-#EXTINF:-1 tvg-id="E.us" group-title="USA",E! Entertainment Television
-http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
-
-
-
 #EXTINF:-1 tvg-id="IFC.us" group-title="USA",IFC
 http://23.237.104.106:8080/USA_IFC/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="MoreMax.us" group-title="USA",MoreMax
 http://23.237.104.106:8080/USA_MOREMAX/tracks-v1a1/mono.m3u8
-
-
-#EXTINF:-1 tvg-id="MTV.us" group-title="USA",MTV USA
-http://23.237.104.106:8080/USA_MTV/tracks-v1a1/mono.m3u8
-
-
-#EXTINF:-1 tvg-id="NatGeo.us" group-title="USA",National Geographic
-http://23.237.104.106:8080/USA_NAT_GEO/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="ParamountNetwork.us" group-title="USA",Paramount Network
-http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/tracks-v1a1/mono.m3u8
-
-
-#EXTINF:-1 tvg-id="StarzComedy.us" group-title="USA",Starz Comedy
-http://23.237.104.106:8080/USA_STARZ_COMEDY/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="Syfy.us" group-title="USA",Syfy
-http://23.237.104.106:8080/USA_SYFY/tracks-v1a1/mono.m3u8
-
-
-#EXTINF:-1 tvg-id="VH1.us" group-title="USA",VH1
-http://23.237.104.106:8080/USA_VH1/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="ShowtimeFamily.us" group-title="USA",Showtime Family
-http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="Dateline" group-title="General", Dateline
-https://dz59iptwz5rxs.cloudfront.net/live/master_6.m3u8
-
-#EXTINF:-1 tvg-id="yahoo F" group-title="General", Yahoo F
-
-
 
 #EXTINF:-1 tvg-id="CNN international" group-title="General", CNN international
 https://ds2c506obo7m8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/index.m3u8
@@ -657,13 +619,6 @@ http://23.237.104.106:8080/USA_NAT_GEO/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="NAT_GEO_WILD" group-title="General", NAT_GEO_WILD
 http://23.237.104.106:8080/USA_NAT_GEO_WILD/tracks-v1a1/mono.m3u8
 
-#EXTINF:-1 tvg-id="WE TV" group-title="General", WE TV
-http://23.237.104.106:8080/USA_WE_TV/tracks-v1a1/mono.m3u8
-
-
-#EXTINF:-1 tvg-id="E" group-title="General", E USA_E
-http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
-
 #EXTINF:-1 tvg-id="wild tv" group-title="General", wild tv
 https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476/variant/22100055.m3u8
 
@@ -682,9 +637,6 @@ https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network480.m3u8
 
 #EXTINF:-1 tvg-id="SHOWTIME_FAMILY" group-title="General", SHOWTIME_FAMILY
 http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
-
-#EXTINF:-1 tvg-id="TMC" group-title="General", USA_SHOWTIME_FAMILY
-http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8 
 
 #EXTINF:-1 tvg-id="Global News" group-title="General" tvg-logo="https://pbs.twimg.com/profile_images/1580227290952335360/Ew3OQkOi_400x400.jpg", Global News
 https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8
@@ -792,9 +744,6 @@ http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1  tvg-id="plex.tv.FIFA+.plex" tvg-name="FIFA+ TV" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s136235_dark_360w_270h.png" group-title="Entreteniment",FIFA+ TV
 https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Food.Network.HD.us" tvg-name="Food Network" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s44718_dark_360w_270h.png" group-title="Entreteniment",Food Network
-http://23.237.104.106:8080/USA_FOOD_NETWORK/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="Fuse.HD.us" tvg-name="FUSE" tvg-logo="http://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/stationLogos/s14929_dark_360w_270h.png" group-title="Entreteniment",FUSE
 http://23.237.104.106:8080/USA_FUSE/tracks-v1a1/mono.m3u8
