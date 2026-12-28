@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Previsió del temps — Borges i l’Espluga</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      background: #f2f5f9;
+      color: #1b2430;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 24px;
+    }
+
+    .places {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .place {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 14px #17203315;
+      min-width: 0;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .status {
+      color: #526174;
+      min-height: 1.5em;
+    }
+
+    .extremes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .extreme {
+      background: #f2f5f9;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .extreme strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-top: 4px;
+    }
+
+    .chart-wrap {
+      height: 340px;
+      position: relative;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid #e3e8ef;
+      padding: 8px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+
+    @media (max-width: 500px) {
+      body { padding: 12px; }
+      .place { padding: 14px; }
+      .chart-wrap { height: 300px; }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Previsió del temps</h1>
+  <main class="places" id="places"></main>
+
+  <script>
+    const locations = [
+      {
+        name: "Borges",
+        url: "https://api.open-meteo.com/v1/forecast?latitude=41.5167&longitude=0.8667&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,apparent_temperature,rain&forecast_days=1&timezone=Europe%2FMadrid"
+      },
+      {
+        name: "Espluga",
+        url: "https://api.open-meteo.com/v1/forecast?latitude=41.395&longitude=1.0985&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,apparent_temperature,rain&forecast_days=1&timezone=Europe%2FMadrid"
+      }
+    ];
+
+    const colors = {
+      temperature_2m: "#1687ff",
+      relative_humidity_2m: "#6654d9",
+      precipitation_probability: "#04c982",
+      apparent_temperature: "#ff7043",
+      rain: "#7895c8"
+    };
+
+    const labels = {
+      temperature_2m: "Temperatura (°C)",
+      relative_humidity_2m: "Humitat relativa (%)",
+      precipitation_probability: "Probabilitat de precipitació (%)",
+      apparent_temperature: "Temperatura aparent (°C)",
+      rain: "Pluja (mm)"
+    };
+
+    function formatHour(isoTime) {
+      return new Date(isoTime).toLocaleTimeString("ca-ES", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Madrid"
+      });
+    }
+
+    function findExtreme(values, times, type) {
+      let index = -1;
+
+      values.forEach((value, i) => {
+        if (value === null || value === undefined) return;
+        if (index === -1 || (type === "max" ? value > values[index] : value < values[index])) {
+          index = i;
+        }
+      });
+
+      return index === -1
+        ? "Sense dades"
+        : `${values[index].toFixed(1)} °C · ${formatHour(times[index])}`;
+    }
+
+    async function loadLocation(location) {
+      const card = document.createElement("section");
+      card.className = "place";
+      card.innerHTML = `
+        <h2>${location.name}</h2>
+        <p class="status">Carregant dades…</p>
+        <div class="extremes" hidden>
+          <div class="extreme">Màxima<strong class="max"></strong></div>
+          <div class="extreme">Mínima<strong class="min"></strong></div>
+        </div>
+        <div class="chart-wrap"><canvas></canvas></div>
+        <div class="table-wrap"></div>
+      `;
+      document.querySelector("#places").appendChild(card);
+
+      try {
+        const response = await fetch(location.url);
+        if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
+
+        const data = await response.json();
+        const hourly = data.hourly;
+        const times = hourly.time;
+        const temperature = hourly.temperature_2m;
+
+        card.querySelector(".status").textContent =
+          `Dades horàries · ${data.timezone || "hora local"}`;
+
+        card.querySelector(".max").textContent =
+          findExtreme(temperature, times, "max");
+        card.querySelector(".min").textContent =
+          findExtreme(temperature, times, "min");
+        card.querySelector(".extremes").hidden = false;
+
+        const datasets = [
+          {
+            key: "temperature_2m",
+            axis: "yTemp",
+            color: colors.temperature_2m
+          },
+          {
+            key: "relative_humidity_2m",
+            axis: "yPercent",
+            color: colors.relative_humidity_2m
+          },
+          {
+            key: "precipitation_probability",
+            axis: "yPercent",
+            color: colors.precipitation_probability
+          },
+          {
+            key: "apparent_temperature",
+            axis: "yTemp",
+            color: colors.apparent_temperature
+          },
+          {
+            key: "rain",
+            axis: "yRain",
+            color: colors.rain
+          }
+        ].map(item => ({
+          label: labels[item.key],
+          data: hourly[item.key],
+          yAxisID: item.axis,
+          borderColor: item.color,
+          backgroundColor: item.color,
+          borderWidth: 2,
+          pointRadius: 2,
+          tension: 0.25
+        }));
+
+        new Chart(card.querySelector("canvas"), {
+          type: "line",
+          data: {
+            labels: times.map(formatHour),
+            datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { position: "bottom" }
+            },
+            scales: {
+              yTemp: {
+                type: "linear",
+                position: "left",
+                title: { display: true, text: "°C" }
+              },
+              yPercent: {
+                type: "linear",
+                position: "right",
+                min: 0,
+                max: 100,
+                title: { display: true, text: "%" },
+                grid: { drawOnChartArea: false }
+              },
+              yRain: {
+                type: "linear",
+                position: "right",
+                display: false,
+                beginAtZero: true
+              }
+            }
+          }
+        });
+
+        let table = `
+          <table>
+            <thead><tr>
+              <th>Hora</th>
+              <th>Temp. °C</th>
+              <th>Humitat %</th>
+              <th>Precipitació %</th>
+              <th>Aparent °C</th>
+              <th>Pluja mm</th>
+            </tr></thead><tbody>`;
+
+        times.forEach((time, i) => {
+          const value = key => hourly[key][i] ?? "—";
+          table += `<tr>
+            <td>${formatHour(time)}</td>
+            <td>${value("temperature_2m")}</td>
+            <td>${value("relative_humidity_2m")}</td>
+            <td>${value("precipitation_probability")}</td>
+            <td>${value("apparent_temperature")}</td>
+            <td>${value("rain")}</td>
+          </tr>`;
+        });
+
+        table += "</tbody></table>";
+        card.querySelector(".table-wrap").innerHTML = table;
+
+      } catch (error) {
+        card.querySelector(".status").textContent =
+          `No s’han pogut carregar les dades: ${error.message}`;
+      }
+    }
+
+    locations.forEach(loadLocation);
+  </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Lector de canals EPG</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #111318;
+      --surface: #1b1e26;
+      --border: #343945;
+      --text: #f3f5f7;
+      --muted: #b5bdc9;
+      --accent: #78b7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button {
+      padding: 0.7rem 1rem;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #10141a;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    #status {
+      min-height: 1.5em;
+      margin: 1rem 0;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin: 0.75rem 0;
+    }
+
+    .id {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9em;
+    }
+
+    .programme {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    .programme img {
+      width: 120px;
+      max-height: 80px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .programme-details {
+      color: var(--muted);
+    }
+
+    .programme-title {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .controls {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Lector de canals EPG</h1>
+
+  <label for="epgUrl">URL del fitxer EPG (XMLTV)</label>
+
+  <div class="controls">
+    <input
+      id="epgUrl"
+      type="url"
+      value="https://epg.programadorx.cl/mdiaz/gratis.xml"
+      placeholder="https://exemple.com/epg.xml"
+    >
+    <button id="loadButton" type="button">Carrega canals</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <ul id="channelList"></ul>
+
+  <script>
+    const urlInput = document.getElementById("epgUrl");
+    const loadButton = document.getElementById("loadButton");
+    const status = document.getElementById("status");
+    const channelList = document.getElementById("channelList");
+
+    // Converteix una data XMLTV, per exemple:
+    // 20261208153000 +0100
+    function parseXmltvDate(value) {
+      const match = value?.match(
+        /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/
+      );
+
+      if (!match) return null;
+
+      const [
+        ,
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        second,
+        sign,
+        offsetHour,
+        offsetMinute
+      ] = match;
+
+      let timestamp = Date.UTC(
+        Number(year),
+        Number(month) - 1,
+        Number(day),
+        Number(hour),
+        Number(minute),
+        Number(second)
+      );
+
+      if (sign) {
+        const offset =
+          (Number(offsetHour) * 60 + Number(offsetMinute)) * 60 * 1000;
+
+        timestamp += sign === "+" ? -offset : offset;
+      }
+
+      const date = new Date(timestamp);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+    function formatTime(date) {
+      return new Intl.DateTimeFormat(undefined, {
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(date);
+    }
+
+    async function loadChannels() {
+      const url = urlInput.value.trim();
+      channelList.replaceChildren();
+
+      if (!url) {
+        status.textContent = "Introdueix una URL.";
+        return;
+      }
+
+      try {
+        new URL(url);
+        status.textContent = "Carregant…";
+        loadButton.disabled = true;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error(
+            `El servidor ha respost amb l'error ${response.status}.`
+          );
+        }
+
+        const xmlText = await response.text();
+        const xml = new DOMParser().parseFromString(
+          xmlText,
+          "application/xml"
+        );
+
+        if (xml.querySelector("parsererror")) {
+          throw new Error("El fitxer rebut no és un XML vàlid.");
+        }
+
+        const channels = [...xml.querySelectorAll("channel")];
+        const programmes = [...xml.querySelectorAll("programme")];
+
+        if (channels.length === 0) {
+          status.textContent = "No s'han trobat canals al fitxer.";
+          return;
+        }
+
+        const now = new Date();
+
+        for (const channel of channels) {
+          const id = channel.getAttribute("id") || "";
+          const name =
+            channel.querySelector("display-name")?.textContent.trim() ||
+            id ||
+            "Canal sense nom";
+
+          const item = document.createElement("li");
+          item.append(document.createTextNode(name));
+
+          if (id) {
+            const idLabel = document.createElement("span");
+            idLabel.className = "id";
+            idLabel.textContent = id;
+            item.append(idLabel);
+          }
+
+          const currentProgramme = programmes.find(programme => {
+            if (programme.getAttribute("channel") !== id) {
+              return false;
+            }
+
+            const start = parseXmltvDate(programme.getAttribute("start"));
+            const stop = parseXmltvDate(programme.getAttribute("stop"));
+
+            return start && stop && start <= now && now < stop;
+          });
+
+          if (currentProgramme) {
+            const start = parseXmltvDate(
+              currentProgramme.getAttribute("start")
+            );
+            const stop = parseXmltvDate(
+              currentProgramme.getAttribute("stop")
+            );
+
+            const title =
+              currentProgramme.querySelector("title")?.textContent.trim() ||
+              "Programa sense títol";
+
+            const description =
+              currentProgramme.querySelector("desc")?.textContent.trim() || "";
+
+            const programmeInfo = document.createElement("div");
+            programmeInfo.className = "programme";
+
+            const imageUrl =
+              currentProgramme.querySelector("icon")?.getAttribute("src");
+
+            if (imageUrl) {
+              const image = document.createElement("img");
+              image.src = imageUrl;
+              image.alt = `Imatge de ${title}`;
+              image.loading = "lazy";
+              programmeInfo.append(image);
+            }
+
+            const details = document.createElement("div");
+            details.className = "programme-details";
+
+            const titleElement = document.createElement("div");
+            titleElement.className = "programme-title";
+            titleElement.textContent = title;
+
+            const timeElement = document.createElement("div");
+            timeElement.textContent =
+              `${formatTime(start)}–${formatTime(stop)}`;
+
+            details.append(titleElement, timeElement);
+
+            if (description) {
+              const descriptionElement = document.createElement("div");
+              descriptionElement.textContent = description;
+              details.append(descriptionElement);
+            }
+
+            programmeInfo.append(details);
+            item.append(programmeInfo);
+          } else {
+            const noProgramme = document.createElement("span");
+            noProgramme.className = "id";
+            noProgramme.textContent =
+              "No hi ha cap programa actual disponible.";
+            item.append(noProgramme);
+          }
+
+          channelList.append(item);
+        }
+
+        status.textContent = `S'han trobat ${channels.length} canals.`;
+      } catch (error) {
+        status.textContent =
+          `No s'ha pogut carregar el fitxer: ${error.message} ` +
+          "Si l'URL és correcta, pot ser que el servidor no permeti " +
+          "peticions des d'aquest web (CORS).";
+      } finally {
+        loadButton.disabled = false;
+      }
+    }
+
+    loadButton.addEventListener("click", loadChannels);
+
+    urlInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        loadChannels();
+      }
+    });
+  </script>
+</body>
+</html>

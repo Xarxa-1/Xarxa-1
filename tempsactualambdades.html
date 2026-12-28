@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f9">
+  <title>Previsió del temps — Espluga i Borges</title>
+
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1b2430;
+      background: #f2f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .updated {
+      margin: 0 0 22px;
+      color: #526174;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      max-width: 950px;
+      margin: 0 auto 22px;
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 3px 14px #17203315;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      width: 33.333%;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e3e8ef;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    thead th {
+      background: #eaf0f7;
+      font-size: 1rem;
+    }
+
+    tbody th {
+      color: #344256;
+      font-weight: 600;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .section-heading {
+      margin: 28px auto 10px;
+      max-width: 950px;
+      font-size: 1.2rem;
+    }
+
+    .status {
+      color: #526174;
+      text-align: center;
+    }
+
+    .error {
+      color: #a12222;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      th,
+      td {
+        padding: 11px 8px;
+        font-size: 0.88rem;
+      }
+
+      thead th {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 350px) {
+      th,
+      td {
+        padding: 9px 6px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Previsió del temps</h1>
+  <p class="updated" id="updated">Carregant dades…</p>
+
+  <h2 class="section-heading">Resum del dia</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Dada</th>
+          <th scope="col">Espluga</th>
+          <th scope="col">Borges</th>
+        </tr>
+      </thead>
+      <tbody id="daily-body">
+        <tr>
+          <td colspan="3" class="status">Carregant dades diàries…</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-heading">Previsió horària</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Hora / dada</th>
+          <th scope="col">Espluga</th>
+          <th scope="col">Borges</th>
+        </tr>
+      </thead>
+      <tbody id="hourly-body">
+        <tr>
+          <td colspan="3" class="status">Carregant dades horàries…</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const locations = [
+      {
+        key: "espluga",
+        name: "Espluga",
+        latitude: 41.395,
+        longitude: 1.0985
+      },
+      {
+        key: "borges",
+        name: "Borges",
+        latitude: 41.5167,
+        longitude: 0.8667
+      }
+    ];
+
+    const timezone = "Europe/Berlin";
+
+    const dailyVariables = [
+      "sunrise",
+      "sunset",
+      "daylight_duration",
+      "sunshine_duration",
+      "uv_index_max",
+      "moon_phase",
+      "moonset",
+      "moonrise"
+    ];
+
+    const hourlyVariables = [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "precipitation_probability",
+      "apparent_temperature",
+      "rain"
+    ];
+
+    const dailyFields = [
+      { key: "sunrise", label: "Sortida del sol", format: "time" },
+      { key: "sunset", label: "Posta de sol", format: "time" },
+      { key: "daylight_duration", label: "Durada del dia", format: "duration" },
+      { key: "sunshine_duration", label: "Hores de sol", format: "duration" },
+      { key: "uv_index_max", label: "Índex UV màxim", format: "number" },
+      { key: "moon_phase", label: "Fase de la Lluna", format: "moon" },
+      { key: "moonrise", label: "Sortida de la Lluna", format: "time" },
+      { key: "moonset", label: "Posta de la Lluna", format: "time" }
+    ];
+
+    const hourlyFields = [
+      { key: "temperature_2m", label: "Temperatura", unit: "°C", digits: 1 },
+      { key: "relative_humidity_2m", label: "Humitat", unit: "%", digits: 0 },
+      {
+        key: "precipitation_probability",
+        label: "Probabilitat de precipitació",
+        unit: "%",
+        digits: 0
+      },
+      {
+        key: "apparent_temperature",
+        label: "Temperatura aparent",
+        unit: "°C",
+        digits: 1
+      },
+      { key: "rain", label: "Pluja", unit: "mm", digits: 1 }
+    ];
+
+    function getUrl(location) {
+      const params = new URLSearchParams({
+        latitude: location.latitude,
+        longitude: location.longitude,
+        daily: dailyVariables.join(","),
+        hourly: hourlyVariables.join(","),
+        timezone,
+        forecast_days: "1"
+      });
+
+      return `https://api.open-meteo.com/v1/forecast?${params}`;
+    }
+
+    function formatTime(value) {
+      if (!value) return "—";
+
+      return new Date(value).toLocaleTimeString("ca-ES", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: timezone
+      });
+    }
+
+    function formatDuration(seconds) {
+      if (seconds === null || seconds === undefined) return "—";
+
+      const totalMinutes = Math.round(Number(seconds) / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      return `${hours} h ${String(minutes).padStart(2, "0")} min`;
+    }
+
+    function formatMoonPhase(value) {
+      if (value === null || value === undefined) return "—";
+
+      const phase = Number(value);
+
+      if (phase < 0.03 || phase >= 0.97) return "Lluna nova";
+      if (phase < 0.22) return "Creixent";
+      if (phase < 0.28) return "Quart creixent";
+      if (phase < 0.47) return "Gibosa creixent";
+      if (phase < 0.53) return "Lluna plena";
+      if (phase < 0.72) return "Gibosa minvant";
+      if (phase < 0.78) return "Quart minvant";
+      return "Minvant";
+    }
+
+    function formatDailyValue(field, value) {
+      if (value === null || value === undefined) return "—";
+
+      switch (field.format) {
+        case "time":
+          return formatTime(value);
+        case "duration":
+          return formatDuration(value);
+        case "moon":
+          return `${formatMoonPhase(value)} (${Number(value).toFixed(2)})`;
+        case "number":
+          return Number(value).toFixed(1);
+        default:
+          return value;
+      }
+    }
+
+    function formatHourlyValue(field, value) {
+      if (value === null || value === undefined) return "—";
+      return `${Number(value).toFixed(field.digits)} ${field.unit}`;
+    }
+
+    async function fetchLocation(location) {
+      const response = await fetch(getUrl(location));
+
+      if (!response.ok) {
+        throw new Error(`Error HTTP ${response.status} (${location.name})`);
+      }
+
+      const data = await response.json();
+
+      if (!data.daily || !data.hourly) {
+        throw new Error(`La resposta no conté les dades esperades (${location.name}).`);
+      }
+
+      return data;
+    }
+
+    function buildDailyTable(dataByLocation) {
+      const body = document.querySelector("#daily-body");
+
+      body.innerHTML = dailyFields.map(field => {
+        const esplugaValue = dataByLocation.espluga.daily[field.key]?.[0];
+        const borgesValue = dataByLocation.borges.daily[field.key]?.[0];
+
+        return `
+          <tr>
+            <th scope="row">${field.label}</th>
+            <td>${formatDailyValue(field, esplugaValue)}</td>
+            <td>${formatDailyValue(field, borgesValue)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function buildHourlyTable(dataByLocation) {
+      const body = document.querySelector("#hourly-body");
+      const espluga = dataByLocation.espluga.hourly;
+      const borges = dataByLocation.borges.hourly;
+
+      let rows = "";
+
+      for (let i = 0; i < espluga.time.length; i++) {
+        rows += `
+          <tr>
+            <th scope="row">${formatTime(espluga.time[i])} · Temperatura</th>
+            <td>${formatHourlyValue(hourlyFields[0], espluga.temperature_2m[i])}</td>
+            <td>${formatHourlyValue(hourlyFields[0], borges.temperature_2m[i])}</td>
+          </tr>
+          <tr>
+            <th scope="row">${formatTime(espluga.time[i])} · Humitat</th>
+            <td>${formatHourlyValue(hourlyFields[1], espluga.relative_humidity_2m[i])}</td>
+            <td>${formatHourlyValue(hourlyFields[1], borges.relative_humidity_2m[i])}</td>
+          </tr>
+          <tr>
+            <th scope="row">${formatTime(espluga.time[i])} · Prob. precipitació</th>
+            <td>${formatHourlyValue(hourlyFields[2], espluga.precipitation_probability[i])}</td>
+            <td>${formatHourlyValue(hourlyFields[2], borges.precipitation_probability[i])}</td>
+          </tr>
+          <tr>
+            <th scope="row">${formatTime(espluga.time[i])} · Temperatura aparent</th>
+            <td>${formatHourlyValue(hourlyFields[3], espluga.apparent_temperature[i])}</td>
+            <td>${formatHourlyValue(hourlyFields[3], borges.apparent_temperature[i])}</td>
+          </tr>
+          <tr>
+            <th scope="row">${formatTime(espluga.time[i])} · Pluja</th>
+            <td>${formatHourlyValue(hourlyFields[4], espluga.rain[i])}</td>
+            <td>${formatHourlyValue(hourlyFields[4], borges.rain[i])}</td>
+          </tr>
+        `;
+      }
+
+      body.innerHTML = rows;
+    }
+
+    async function showData() {
+      const updated = document.querySelector("#updated");
+
+      try {
+        const results = await Promise.all(
+          locations.map(async location => ({
+            key: location.key,
+            data: await fetchLocation(location)
+          }))
+        );
+
+        const dataByLocation = Object.fromEntries(
+          results.map(result => [result.key, result.data])
+        );
+
+        buildDailyTable(dataByLocation);
+        buildHourlyTable(dataByLocation);
+
+        updated.textContent =
+          `Previsió d’un dia · zona horària ${timezone}`;
+
+      } catch (error) {
+        document.querySelector("#daily-body").innerHTML = `
+          <tr>
+            <td colspan="3" class="status error">
+              No s’han pogut carregar les dades: ${error.message}
+            </td>
+          </tr>
+        `;
+
+        document.querySelector("#hourly-body").innerHTML = `
+          <tr>
+            <td colspan="3" class="status error">
+              No s’han pogut carregar les dades horàries.
+            </td>
+          </tr>
+        `;
+
+        updated.textContent = "Error en carregar la previsió.";
+      }
+    }
+
+    showData();
+  </script>
+</body>
+</html>

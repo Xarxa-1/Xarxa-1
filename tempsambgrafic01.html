@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temps actual i previsió — Borges i Espluga</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1b2430;
+      background: #f2f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      text-align: center;
+    }
+
+    .places {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .place {
+      min-width: 0;
+      padding: 20px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 3px 14px #17203315;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+    }
+
+    h3 {
+      margin: 22px 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .status {
+      min-height: 1.5em;
+      color: #526174;
+    }
+
+    .current-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .current-item,
+    .extreme {
+      padding: 12px;
+      background: #f2f5f9;
+      border-radius: 10px;
+    }
+
+    .current-item span,
+    .extreme span {
+      display: block;
+      color: #526174;
+      font-size: 0.88rem;
+    }
+
+    .current-item strong,
+    .extreme strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.1rem;
+    }
+
+    .extremes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 20px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 350px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #e3e8ef;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+
+    .error {
+      color: #a12222;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 12px;
+      }
+
+      .place {
+        padding: 14px;
+      }
+
+      .chart-wrap {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Temps actual i previsió</h1>
+  <main class="places" id="places"></main>
+
+  <script>
+    const locations = [
+      {
+        name: "Borges",
+        latitude: 41.5167,
+        longitude: 0.8667
+      },
+      {
+        name: "Espluga",
+        latitude: 41.395,
+        longitude: 1.0985
+      }
+    ];
+
+    const hourlyVariables = [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "precipitation_probability",
+      "apparent_temperature",
+      "rain"
+    ];
+
+    const currentVariables = [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "precipitation",
+      "rain",
+      "cloud_cover",
+      "wind_speed_10m",
+      "wind_direction_10m"
+    ];
+
+    const series = [
+      {
+        key: "temperature_2m",
+        label: "Temperatura (°C)",
+        color: "#1687ff",
+        axis: "yTemp"
+      },
+      {
+        key: "relative_humidity_2m",
+        label: "Humitat relativa (%)",
+        color: "#6654d9",
+        axis: "yPercent"
+      },
+      {
+        key: "precipitation_probability",
+        label: "Probabilitat de precipitació (%)",
+        color: "#04c982",
+        axis: "yPercent"
+      },
+      {
+        key: "apparent_temperature",
+        label: "Temperatura aparent (°C)",
+        color: "#ff7043",
+        axis: "yTemp"
+      },
+      {
+        key: "rain",
+        label: "Pluja (mm)",
+        color: "#7895c8",
+        axis: "yRain"
+      }
+    ];
+
+    const currentLabels = {
+      temperature_2m: ["Temperatura", "°C"],
+      relative_humidity_2m: ["Humitat relativa", "%"],
+      apparent_temperature: ["Temperatura aparent", "°C"],
+      precipitation: ["Precipitació", "mm"],
+      rain: ["Pluja", "mm"],
+      cloud_cover: ["Nuvolositat", "%"],
+      wind_speed_10m: ["Velocitat del vent", "km/h"],
+      wind_direction_10m: ["Direcció del vent", "°"]
+    };
+
+    function formatHour(isoTime) {
+      return new Date(isoTime).toLocaleTimeString("ca-ES", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Madrid"
+      });
+    }
+
+    function formatNumber(value, digits = 1) {
+      if (value === null || value === undefined) return "—";
+      return Number(value).toFixed(digits);
+    }
+
+    function formatCurrentValue(key, value) {
+      if (value === null || value === undefined) return "—";
+
+      if (key === "wind_direction_10m") {
+        return `${Math.round(value)}°`;
+      }
+
+      const unit = currentLabels[key][1];
+      const digits = unit === "%" ? 0 : 1;
+      return `${formatNumber(value, digits)} ${unit}`;
+    }
+
+    function findExtreme(values, times, type) {
+      let index = -1;
+
+      values.forEach((value, i) => {
+        if (value === null || value === undefined) return;
+
+        if (
+          index === -1 ||
+          (type === "max" && value > values[index]) ||
+          (type === "min" && value < values[index])
+        ) {
+          index = i;
+        }
+      });
+
+      if (index === -1) return "Sense dades";
+
+      return `${formatNumber(values[index])} °C · ${formatHour(times[index])}`;
+    }
+
+    function createCard(location) {
+      const card = document.createElement("section");
+      card.className = "place";
+      card.innerHTML = `
+        <h2>${location.name}</h2>
+        <p class="status">Carregant dades…</p>
+
+        <h3>Condicions actuals</h3>
+        <div class="current-grid"></div>
+
+        <h3>Extrems de temperatura previstos avui</h3>
+        <div class="extremes">
+          <div class="extreme">
+            <span>Màxima</span>
+            <strong class="max">—</strong>
+          </div>
+          <div class="extreme">
+            <span>Mínima</span>
+            <strong class="min">—</strong>
+          </div>
+        </div>
+
+        <h3>Previsió horària</h3>
+        <div class="chart-wrap">
+          <canvas></canvas>
+        </div>
+
+        <div class="table-wrap"></div>
+      `;
+
+      document.querySelector("#places").appendChild(card);
+      return card;
+    }
+
+    function renderCurrent(card, current) {
+      const grid = card.querySelector(".current-grid");
+
+      grid.innerHTML = Object.keys(currentLabels).map(key => {
+        const [label] = currentLabels[key];
+        const value = current[key];
+
+        return `
+          <div class="current-item">
+            <span>${label}</span>
+            <strong>${formatCurrentValue(key, value)}</strong>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderChart(card, hourly) {
+      const datasets = series.map(item => ({
+        label: item.label,
+        data: hourly[item.key],
+        yAxisID: item.axis,
+        borderColor: item.color,
+        backgroundColor: item.color,
+        borderWidth: 2,
+        pointRadius: 2,
+        tension: 0.25,
+        spanGaps: true
+      }));
+
+      new Chart(card.querySelector("canvas"), {
+        type: "line",
+        data: {
+          labels: hourly.time.map(formatHour),
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: "bottom"
+            }
+          },
+          scales: {
+            yTemp: {
+              type: "linear",
+              position: "left",
+              title: {
+                display: true,
+                text: "Temperatura (°C)"
+              }
+            },
+            yPercent: {
+              type: "linear",
+              position: "right",
+              min: 0,
+              max: 100,
+              title: {
+                display: true,
+                text: "Percentatge (%)"
+              },
+              grid: {
+                drawOnChartArea: false
+              }
+            },
+            yRain: {
+              type: "linear",
+              position: "right",
+              display: false,
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    function renderTable(card, hourly) {
+      const columns = [
+        ["temperature_2m", "Temp. (°C)"],
+        ["relative_humidity_2m", "Humitat (%)"],
+        ["precipitation_probability", "Prob. precipitació (%)"],
+        ["apparent_temperature", "Aparent (°C)"],
+        ["rain", "Pluja (mm)"]
+      ];
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              ${columns.map(([, label]) => `<th>${label}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      hourly.time.forEach((time, index) => {
+        html += `
+          <tr>
+            <td>${formatHour(time)}</td>
+            ${columns.map(([key]) => {
+              const value = hourly[key]?.[index];
+              return `<td>${value ?? "—"}</td>`;
+            }).join("")}
+          </tr>
+        `;
+      });
+
+      html += "</tbody></table>";
+      card.querySelector(".table-wrap").innerHTML = html;
+    }
+
+    async function loadLocation(location) {
+      const card = createCard(location);
+
+      const params = new URLSearchParams({
+        latitude: location.latitude,
+        longitude: location.longitude,
+        current: currentVariables.join(","),
+        hourly: hourlyVariables.join(","),
+        forecast_days: "1",
+        timezone: "Europe/Madrid"
+      });
+
+      const url = `https://api.open-meteo.com/v1/forecast?${params}`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`Error HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!data.current || !data.hourly) {
+          throw new Error("La resposta no conté les dades esperades.");
+        }
+
+        card.querySelector(".status").textContent =
+          `Dades locals · ${data.timezone || "Europe/Madrid"} · actualitzat a les ${formatHour(data.current.time)}`;
+
+        renderCurrent(card, data.current);
+
+        card.querySelector(".max").textContent =
+          findExtreme(
+            data.hourly.temperature_2m,
+            data.hourly.time,
+            "max"
+          );
+
+        card.querySelector(".min").textContent =
+          findExtreme(
+            data.hourly.temperature_2m,
+            data.hourly.time,
+            "min"
+          );
+
+        renderChart(card, data.hourly);
+        renderTable(card, data.hourly);
+
+      } catch (error) {
+        card.querySelector(".status").textContent =
+          `No s’han pogut carregar les dades: ${error.message}`;
+        card.querySelector(".status").classList.add("error");
+      }
+    }
+
+    locations.forEach(loadLocation);
+  </script>
+</body>
+</html>

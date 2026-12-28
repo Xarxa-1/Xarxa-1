@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lector de canals M3U</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    input[type="url"] {
+      flex: 1 1 24rem;
+      min-width: 0;
+      padding: 0.7rem;
+    }
+
+    button {
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+    }
+
+    #status {
+      min-height: 1.5em;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .group {
+      margin: 1.5rem 0;
+    }
+
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .channel {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid #8886;
+      border-radius: 0.5rem;
+    }
+
+    .logo,
+    .fallback-logo {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      border: 1px solid #8886;
+      border-radius: 0.3rem;
+    }
+
+    .logo {
+      object-fit: contain;
+    }
+
+    .fallback-logo {
+      display: grid;
+      place-items: center;
+      border-style: dashed;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .channel-info {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .channel-name {
+      margin: 0 0 0.25rem;
+      font-weight: 650;
+    }
+
+    .channel-url,
+    .channel-id {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .channel-url a {
+      overflow-wrap: anywhere;
+    }
+
+    .channel-id {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lector de canals M3U</h1>
+
+    <form id="load-form">
+      <label for="playlist-url">URL de la llista M3U</label>
+      <input
+        id="playlist-url"
+        type="url"
+        value="https://raw.githubusercontent.com/Xarxa-1/Xarxa-1/refs/heads/gh-pages/cat325.m3u"
+        required
+      >
+      <button type="submit">Carrega la llista</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite">Preparat per carregar la llista.</p>
+    <div id="results"></div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const form = document.getElementById("load-form");
+    const urlInput = document.getElementById("playlist-url");
+    const statusElement = document.getElementById("status");
+    const resultsElement = document.getElementById("results");
+
+    function parseAttributes(text) {
+      const attributes = {};
+      // Admet valors entre cometes (incloses les comes) i valors sense cometes.
+      const pattern = /([A-Za-z0-9_-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^,\s]*))/g;
+      let match;
+
+      while ((match = pattern.exec(text)) !== null) {
+        attributes[match[1].toLowerCase()] =
+          match[2] ?? match[3] ?? match[4] ?? "";
+      }
+
+      return attributes;
+    }
+
+    function parseM3U(text) {
+      const lines = text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
+      const channels = [];
+      let pendingChannel = null;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        if (line.startsWith("#")) {
+          // Una nova EXTINF substitueix una entrada incompleta anterior.
+          if (/^#EXTINF(?:\s|:)/i.test(line)) {
+            const colonIndex = line.indexOf(":");
+            const payload = colonIndex >= 0 ? line.slice(colonIndex + 1) : "";
+            const commaIndex = payload.indexOf(",");
+            const metadata = commaIndex >= 0 ? payload.slice(0, commaIndex) : payload;
+            const listedName = commaIndex >= 0 ? payload.slice(commaIndex + 1).trim() : "";
+            const attributes = parseAttributes(metadata);
+
+            pendingChannel = {
+              name: listedName || attributes["tvg-name"] || "",
+              id: attributes["tvg-id"] || "",
+              logo: attributes["tvg-logo"] || "",
+              group: attributes["group-title"] || "Sense grup"
+            };
+          }
+
+          // Les altres directives i comentaris no són canals.
+          continue;
+        }
+
+        // La primera línia no comentari després d'EXTINF és l'URL del canal.
+        if (pendingChannel) {
+          if (pendingChannel.name) {
+            channels.push({ ...pendingChannel, url: line });
+          }
+          pendingChannel = null;
+        }
+        // Les línies URL sense una EXTINF prèvia es descarten.
+      }
+
+      return channels;
+    }
+
+    function makeChannelCard(channel, playlistUrl) {
+      const card = document.createElement("article");
+      card.className = "channel";
+
+      if (channel.logo) {
+        const image = document.createElement("img");
+        image.className = "logo";
+        image.src = channel.logo;
+        image.alt = `Logo de ${channel.name}`;
+        image.loading = "lazy";
+        image.referrerPolicy = "no-referrer";
+
+        image.addEventListener("error", () => {
+          const fallback = document.createElement("span");
+          fallback.className = "fallback-logo";
+          fallback.textContent = "Logo no disponible";
+          image.replaceWith(fallback);
+        }, { once: true });
+
+        card.appendChild(image);
+      } else {
+        const fallback = document.createElement("span");
+        fallback.className = "fallback-logo";
+        fallback.textContent = "Sense logo";
+        card.appendChild(fallback);
+      }
+
+      const info = document.createElement("div");
+      info.className = "channel-info";
+
+      const name = document.createElement("p");
+      name.className = "channel-name";
+      name.textContent = channel.name;
+      info.appendChild(name);
+
+      const channelUrl = document.createElement("p");
+      channelUrl.className = "channel-url";
+
+      let resolvedUrl;
+      try {
+        resolvedUrl = new URL(channel.url, playlistUrl);
+      } catch {
+        resolvedUrl = null;
+      }
+
+      // Només es creen enllaços clicables per a HTTP(S).
+      if (resolvedUrl && ["http:", "https:"].includes(resolvedUrl.protocol)) {
+        const link = document.createElement("a");
+        link.href = resolvedUrl.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = resolvedUrl.href;
+        link.setAttribute("aria-label", `Obre el canal ${channel.name} en una nova finestra`);
+        channelUrl.appendChild(link);
+      } else {
+        channelUrl.textContent = channel.url;
+      }
+
+      info.appendChild(channelUrl);
+
+      const id = document.createElement("p");
+      id.className = "channel-id";
+      id.textContent = `Identificador (tvg-id): ${channel.id || "No indicat"}`;
+      info.appendChild(id);
+
+      card.appendChild(info);
+      return card;
+    }
+
+    function displayChannels(channels, playlistUrl) {
+      resultsElement.replaceChildren();
+
+      const groups = new Map();
+      for (const channel of channels) {
+        if (!groups.has(channel.group)) groups.set(channel.group, []);
+        groups.get(channel.group).push(channel);
+      }
+
+      const collator = new Intl.Collator("ca", {
+        sensitivity: "base",
+        numeric: true
+      });
+
+      const sortedGroups = [...groups.keys()].sort(collator.compare);
+
+      for (const groupName of sortedGroups) {
+        const section = document.createElement("section");
+        section.className = "group";
+
+        const heading = document.createElement("h2");
+        heading.textContent = groupName;
+        section.appendChild(heading);
+
+        const channelList = document.createElement("div");
+        channelList.className = "channels";
+
+        groups.get(groupName)
+          .sort((a, b) => collator.compare(a.name, b.name))
+          .forEach(channel => {
+            channelList.appendChild(makeChannelCard(channel, playlistUrl));
+          });
+
+        section.appendChild(channelList);
+        resultsElement.appendChild(section);
+      }
+    }
+
+    async function loadPlaylist(url) {
+      statusElement.textContent = "Carregant la llista…";
+      resultsElement.replaceChildren();
+
+      try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error(`El servidor ha respost amb l’estat HTTP ${response.status}.`);
+        }
+
+        const text = await response.text();
+        const channels = parseM3U(text);
+
+        displayChannels(channels, url);
+        statusElement.textContent = channels.length
+          ? `Llista carregada correctament: ${channels.length} canals.`
+          : "La llista s’ha llegit, però no s’hi han trobat canals M3U vàlids.";
+      } catch (error) {
+        statusElement.textContent =
+          `No s’ha pogut carregar la llista. ${error.message} ` +
+          "Comprova l’URL i la connexió. Si el servidor no permet peticions CORS, " +
+          "el navegador n’impedirà la lectura; cal que el servidor autoritzi aquest origen.";
+      }
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!urlInput.reportValidity()) return;
+      loadPlaylist(urlInput.value.trim());
+    });
+
+    loadPlaylist(urlInput.value);
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<div id="temps-local">
+  <h2>El temps ara</h2>
+
+  <div class="taula-desplaçable">
+    <table>
+      <thead>
+        <tr>
+          <th>Concepte</th>
+          <th>L’Espluga de Francolí</th>
+          <th>Les Borges Blanques</th>
+        </tr>
+      </thead>
+      <tbody id="temps-files">
+        <tr><td colspan="3">S’està carregant el temps…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <small class="atribucio">Dades meteorològiques: Open-Meteo</small>
+</div>
+<style>
+  #temps-local {
+    box-sizing: border-box;
+    max-width: 900px;
+    padding: 20px;
+    color: #f8fafc !important;
+    background: #111827 !important;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+  }
+
+  #temps-local h2 {
+    margin: 0 0 16px;
+    color: #ffffff !important;
+  }
+
+  #temps-local .taula-desplaçable {
+    overflow-x: auto;
+  }
+
+  #temps-local table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    background: #1f2937 !important;
+  }
+
+  #temps-local table th,
+  #temps-local table td {
+    padding: 12px;
+    border: 1px solid #475569;
+    text-align: left;
+    color: #f8fafc !important;
+  }
+
+  #temps-local table th {
+    background: #334155 !important;
+    color: #ffffff !important;
+  }
+
+  #temps-local table tbody tr:nth-child(even) td {
+    background: #273449 !important;
+  }
+
+  #temps-local table tbody tr:nth-child(odd) td {
+    background: #1f2937 !important;
+  }
+
+  #temps-local table tbody td:first-child {
+    color: #cbd5e1 !important;
+    font-weight: bold;
+  }
+
+  #temps-local .atribucio {
+    display: block;
+    margin-top: 12px;
+    color: #cbd5e1 !important;
+  }
+</style>
+
+
+<script>
+(async () => {
+  const municipis = [
+    { nom: "L’Espluga de Francolí", lat: 41.3965, lon: 1.1023 },
+    { nom: "Les Borges Blanques", lat: 41.5167, lon: 0.8667 }
+  ];
+
+  const descripcioTemps = {
+    0: "Cel serè",
+    1: "Principalment serè",
+    2: "Parcialment ennuvolat",
+    3: "Ennuvolat",
+    45: "Boira",
+    48: "Boira gebradora",
+    51: "Plugim feble",
+    53: "Plugim moderat",
+    55: "Plugim intens",
+    61: "Pluja feble",
+    63: "Pluja moderada",
+    65: "Pluja intensa",
+    71: "Neu feble",
+    73: "Neu moderada",
+    75: "Neu intensa",
+    80: "Ruixats febles",
+    81: "Ruixats moderats",
+    82: "Ruixats intensos",
+    95: "Tempesta",
+    96: "Tempesta amb calamarsa",
+    99: "Tempesta intensa amb calamarsa"
+  };
+
+  const direccioVent = graus => {
+    if (graus == null) return "—";
+    return ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][
+      Math.round(graus / 45) % 8
+    ];
+  };
+
+  const hora = valor => valor ? valor.slice(11, 16) : "—";
+  const files = document.getElementById("temps-files");
+
+  function fila(concepte, valor1, valor2) {
+    return `<tr>
+      <td>${concepte}</td>
+      <td>${valor1}</td>
+      <td>${valor2}</td>
+    </tr>`;
+  }
+
+  async function carregaTemps(lloc) {
+    try {
+      const url = new URL("https://api.open-meteo.com/v1/forecast");
+
+      url.search = new URLSearchParams({
+        latitude: lloc.lat,
+        longitude: lloc.lon,
+        current: [
+          "temperature_2m",
+          "apparent_temperature",
+          "relative_humidity_2m",
+          "precipitation",
+          "cloud_cover",
+          "pressure_msl",
+          "wind_speed_10m",
+          "wind_direction_10m",
+          "wind_gusts_10m",
+          "weather_code"
+        ].join(","),
+        hourly: "temperature_2m,precipitation",
+        daily: "sunrise,sunset",
+        past_days: "1",
+        forecast_days: "1",
+        temperature_unit: "celsius",
+        wind_speed_unit: "kmh",
+        precipitation_unit: "mm",
+        timezone: "Europe/Madrid"
+      });
+
+      const resposta = await fetch(url);
+      if (!resposta.ok) {
+        throw new Error("Error de connexió (" + resposta.status + ")");
+      }
+
+      const dades = await resposta.json();
+      const ara = dades.current;
+
+      if (!ara || !dades.hourly || !dades.daily) {
+        throw new Error("No s’han trobat totes les dades.");
+      }
+
+      const indexAra = dades.hourly.time.findIndex(
+        t => t.slice(0, 13) === ara.time.slice(0, 13)
+      );
+
+      if (indexAra < 0) {
+        throw new Error("No s’ha trobat l’hora de les dades.");
+      }
+
+      const inici = Math.max(0, indexAra - 23);
+
+      const temperatures = dades.hourly.temperature_2m
+        .slice(inici, indexAra + 1)
+        .filter(v => v != null);
+
+      const precipitacions = dades.hourly.precipitation
+        .slice(inici, indexAra + 1)
+        .filter(v => v != null);
+
+      const maxima = temperatures.length ? Math.max(...temperatures) : null;
+      const minima = temperatures.length ? Math.min(...temperatures) : null;
+      const pluja24h = precipitacions.reduce((total, v) => total + v, 0);
+
+      const indexDia = dades.daily.time.indexOf(ara.time.slice(0, 10));
+      const sortida = indexDia >= 0 ? dades.daily.sunrise[indexDia] : null;
+      const posta = indexDia >= 0 ? dades.daily.sunset[indexDia] : null;
+
+      return {
+        temperatura: `${Math.round(ara.temperature_2m)} °C`,
+        cel: descripcioTemps[ara.weather_code] || "No especificat",
+        sensacio: `${Math.round(ara.apparent_temperature)} °C`,
+        humitat: `${ara.relative_humidity_2m}%`,
+        precipitacio: `${ara.precipitation} mm`,
+        nuvolositat: `${ara.cloud_cover}%`,
+        pressio: `${Math.round(ara.pressure_msl)} hPa`,
+        vent: `${Math.round(ara.wind_speed_10m)} km/h ${direccioVent(ara.wind_direction_10m)}`,
+        ratxes: `${Math.round(ara.wind_gusts_10m)} km/h`,
+        maxima: maxima == null ? "—" : `${maxima.toFixed(1)} °C`,
+        minima: minima == null ? "—" : `${minima.toFixed(1)} °C`,
+        pluja24h: `${pluja24h.toFixed(1)} mm`,
+        sol: `Sortida ${hora(sortida)} · Posta ${hora(posta)}`,
+        actualitzat: ara.time.replace("T", " ")
+      };
+    } catch (error) {
+      return { error: error.message };
+    }
+  }
+
+  const resultats = await Promise.all(municipis.map(carregaTemps));
+  const [espluga, borges] = resultats;
+
+  if (espluga.error || borges.error) {
+    files.innerHTML = `
+      <tr>
+        <td>Estat</td>
+        <td>${espluga.error || "Dades carregades"}</td>
+        <td>${borges.error || "Dades carregades"}</td>
+      </tr>`;
+    return;
+  }
+
+  files.innerHTML = [
+    fila("Temperatura actual", espluga.temperatura, borges.temperatura),
+    fila("Estat del cel", espluga.cel, borges.cel),
+    fila("Sensació tèrmica", espluga.sensacio, borges.sensacio),
+    fila("Humitat", espluga.humitat, borges.humitat),
+    fila("Precipitació actual", espluga.precipitacio, borges.precipitacio),
+    fila("Nuvolositat", espluga.nuvolositat, borges.nuvolositat),
+    fila("Pressió", espluga.pressio, borges.pressio),
+    fila("Vent", espluga.vent, borges.vent),
+    fila("Ratxes de vent", espluga.ratxes, borges.ratxes),
+    fila("Màxima de les últimes 24 h", espluga.maxima, borges.maxima),
+    fila("Mínima de les últimes 24 h", espluga.minima, borges.minima),
+    fila("Precipitació de les últimes 24 h", espluga.pluja24h, borges.pluja24h),
+    fila("Sortida i posta del sol", espluga.sol, borges.sol),
+    fila("Hora de les dades", espluga.actualitzat, borges.actualitzat)
+  ].join("");
+})();
+</script>

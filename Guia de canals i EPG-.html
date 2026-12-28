@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia de canals i EPG</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: 16px system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    h1 { margin-top: 0; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1rem;
+    }
+
+    .url-field {
+      flex: 1 1 520px;
+      min-width: 260px;
+      padding: .65rem;
+      font: inherit;
+    }
+
+    button {
+      padding: .65rem 1rem;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    #status {
+      margin: .8rem 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: .7rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid GrayText;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: Canvas;
+    }
+
+    .channel { font-weight: 700; }
+
+    .channel-id {
+      margin-top: .2rem;
+      font-size: .9em;
+      opacity: .75;
+      overflow-wrap: anywhere;
+    }
+
+    .source { overflow-wrap: anywhere; }
+
+    .program img {
+      display: block;
+      max-width: 180px;
+      max-height: 110px;
+      object-fit: contain;
+      margin-top: .5rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Guia de canals i EPG</h1>
+
+  <div class="controls">
+    <input
+      id="playlistUrl"
+      class="url-field"
+      type="url"
+      aria-label="URL de la llista M3U"
+      value="https://raw.githubusercontent.com/Xarxa-1/Xarxa-1/refs/heads/gh-pages/cat325.m3u"
+    >
+    <button id="load">Carrega o actualitza</button>
+    <button id="choose">Tria un fitxer M3U</button>
+    <input id="file" type="file" accept=".m3u,.m3u8,text/plain" hidden>
+  </div>
+
+  <div id="status" role="status">Prem «Carrega o actualitza» per començar.</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Canal</th>
+          <th>Programa actual — horari, títol, descripció i imatge</th>
+          <th>URL de l’EPG d’on surt la informació</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+<script>
+"use strict";
+
+const DEFAULT_PLAYLIST_URL =
+  "https://raw.githubusercontent.com/Xarxa-1/Xarxa-1/refs/heads/gh-pages/cat325.m3u";
+
+const statusEl = document.querySelector("#status");
+const rowsEl = document.querySelector("#rows");
+const playlistUrlEl = document.querySelector("#playlistUrl");
+
+document.querySelector("#load").addEventListener("click", loadPlaylistFromUrl);
+
+playlistUrlEl.addEventListener("keydown", event => {
+  if (event.key === "Enter") loadPlaylistFromUrl();
+});
+
+document.querySelector("#choose").addEventListener("click", () => {
+  document.querySelector("#file").click();
+});
+
+document.querySelector("#file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+
+  if (file) {
+    await loadPlaylistText(await file.text(), file.name);
+  }
+
+  event.target.value = "";
+});
+
+function parseAttributes(text) {
+  const result = {};
+  const regex = /([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]*))/g;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    result[match[1].toLowerCase()] =
+      match[2] ?? match[3] ?? match[4] ?? "";
+  }
+
+  return result;
+}
+
+function splitEpgUrls(value) {
+  return [...new Set(
+    (value || "")
+      .split(/[\s,]+/)
+      .map(url => url.trim())
+      .filter(url => /^https?:\/\//i.test(url))
+  )];
+}
+
+function parseM3U(text) {
+  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const header = lines.find(line => line.trim().startsWith("#EXTM3U")) || "";
+  const headerAttrs = parseAttributes(header);
+
+  const globalEpgUrls = splitEpgUrls(
+    headerAttrs["url-tvg"] ||
+    headerAttrs["x-tvg-url"] ||
+    headerAttrs["tvg-url"] ||
+    ""
+  );
+
+  const channels = [];
+  let pendingChannel = null;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+
+    if (line.startsWith("#EXTINF:")) {
+      const commaIndex = line.indexOf(",");
+      const metadata = commaIndex >= 0 ? line.slice(0, commaIndex) : line;
+      const nameAfterComma =
+        commaIndex >= 0 ? line.slice(commaIndex + 1).trim() : "";
+      const a = parseAttributes(metadata);
+
+      const channelEpgUrls = splitEpgUrls(
+        a["url-tvg"] ||
+        a["x-tvg-url"] ||
+        a["tvg-url"] ||
+        ""
+      );
+
+      pendingChannel = {
+        name: a["tvg-name"] || nameAfterComma || "Sense nom",
+        id: a["tvg-id"] || "",
+        logo: a["tvg-logo"] || "",
+        epgUrls: channelEpgUrls.length ? channelEpgUrls : globalEpgUrls
+      };
+    } else if (line && !line.startsWith("#") && pendingChannel) {
+      pendingChannel.streamUrl = line;
+      channels.push(pendingChannel);
+      pendingChannel = null;
+    }
+  }
+
+  return { channels };
+}
+
+function parseXmltvTime(value) {
+  const match = (value || "").trim().match(
+    /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/
+  );
+
+  if (!match) return NaN;
+
+  const [
+    ,
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    second,
+    sign,
+    offsetHour = "00",
+    offsetMinute = "00"
+  ] = match;
+
+  let timestamp = Date.UTC(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+    Number(hour),
+    Number(minute),
+    Number(second)
+  );
+
+  if (sign) {
+    const offset =
+      (Number(offsetHour) * 60 + Number(offsetMinute)) * 60000;
+    timestamp += sign === "+" ? -offset : offset;
+  }
+
+  return timestamp;
+}
+
+function formatLocalTime(timestamp) {
+  if (!Number.isFinite(timestamp)) return "Hora desconeguda";
+
+  return new Intl.DateTimeFormat("ca-ES", {
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(new Date(timestamp));
+}
+
+function childText(node, tagName) {
+  return node.getElementsByTagName(tagName)[0]?.textContent?.trim() || "";
+}
+
+function parseEpg(xmlText) {
+  const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+
+  if (xml.querySelector("parsererror")) {
+    throw new Error("El fitxer EPG no és XML vàlid.");
+  }
+
+  const now = Date.now();
+  const programmes = new Map();
+
+  for (const node of xml.querySelectorAll("programme")) {
+    const channelId = node.getAttribute("channel");
+    const start = parseXmltvTime(node.getAttribute("start"));
+    const stop = parseXmltvTime(node.getAttribute("stop"));
+
+    if (!channelId || !(start <= now && now < stop)) continue;
+
+    if (!programmes.has(channelId)) {
+      programmes.set(channelId, {
+        start,
+        stop,
+        title: childText(node, "title"),
+        desc: childText(node, "desc"),
+        icon: node.querySelector("icon[src]")?.getAttribute("src") || ""
+      });
+    }
+  }
+
+  return programmes;
+}
+
+async function fetchText(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} en descarregar la llista.`);
+  }
+
+  return response.text();
+}
+
+async function fetchEpg(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} en descarregar l’EPG.`);
+  }
+
+  let data = await response.arrayBuffer();
+
+  if (
+    url.toLowerCase().split("?")[0].endsWith(".gz") &&
+    "DecompressionStream" in window
+  ) {
+    const stream = new Blob([data]).stream().pipeThrough(
+      new DecompressionStream("gzip")
+    );
+    data = await new Response(stream).arrayBuffer();
+  }
+
+  return new TextDecoder("utf-8").decode(data);
+}
+
+function addCell(row, content, className = "") {
+  const cell = document.createElement("td");
+
+  if (className) cell.className = className;
+
+  if (content instanceof Node) {
+    cell.append(content);
+  } else {
+    cell.textContent = content;
+  }
+
+  row.append(cell);
+}
+
+function renderMatches(matches) {
+  rowsEl.replaceChildren();
+
+  for (const { channel, programme, epgUrl } of matches) {
+    const row = document.createElement("tr");
+
+    const channelBox = document.createElement("div");
+
+    const channelName = document.createElement("div");
+    channelName.className = "channel";
+    channelName.textContent = channel.name;
+    channelBox.append(channelName);
+
+    if (channel.id) {
+      const channelId = document.createElement("div");
+      channelId.className = "channel-id";
+      channelId.textContent = channel.id;
+      channelBox.append(channelId);
+    }
+
+    addCell(row, channelBox);
+
+    const programBox = document.createElement("div");
+    programBox.className = "program";
+
+    const time = document.createElement("div");
+    time.textContent =
+      `${formatLocalTime(programme.start)}–${formatLocalTime(programme.stop)}`;
+
+    const title = document.createElement("strong");
+    title.textContent = programme.title || "Títol no indicat";
+    programBox.append(time, title);
+
+    if (programme.desc) {
+      const description = document.createElement("div");
+      description.textContent = programme.desc;
+      programBox.append(description);
+    }
+
+    if (programme.icon) {
+      const image = document.createElement("img");
+      image.src = programme.icon;
+      image.alt = programme.title
+        ? `Imatge: ${programme.title}`
+        : "Imatge del programa";
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      programBox.append(image);
+    }
+
+    addCell(row, programBox);
+    addCell(row, epgUrl, "source");
+    rowsEl.append(row);
+  }
+}
+
+async function loadPlaylistFromUrl() {
+  const url = playlistUrlEl.value.trim();
+
+  if (!url) {
+    statusEl.textContent = "Introdueix l’URL de la llista M3U.";
+    return;
+  }
+
+  try {
+    new URL(url);
+  } catch {
+    statusEl.textContent = "L’URL de la llista no té un format vàlid.";
+    return;
+  }
+
+  rowsEl.replaceChildren();
+  statusEl.textContent = "Carregant la llista M3U…";
+
+  try {
+    const text = await fetchText(url);
+    await processPlaylist(text, url);
+  } catch (error) {
+    statusEl.textContent =
+      `No s’ha pogut carregar la llista M3U: ${error.message}\n` +
+      "Si el navegador indica un error CORS, el servidor no permet que " +
+      "aquesta pàgina llegeixi el fitxer directament.";
+  }
+}
+
+async function loadPlaylistText(text, label) {
+  rowsEl.replaceChildren();
+  statusEl.textContent = `Llegint el fitxer ${label}…`;
+
+  try {
+    await processPlaylist(text, label);
+  } catch (error) {
+    statusEl.textContent = `No s’ha pogut llegir la llista: ${error.message}`;
+  }
+}
+
+async function processPlaylist(text, label) {
+  const { channels } = parseM3U(text);
+
+  if (!channels.length) {
+    throw new Error("No s’han trobat canals a la llista M3U.");
+  }
+
+  const epgUrls = [
+    ...new Set(channels.flatMap(channel => channel.epgUrls || []))
+  ];
+
+  if (!epgUrls.length) {
+    statusEl.textContent =
+      `${channels.length} canals llegits de ${label}, ` +
+      "però no s’ha trobat cap URL d’EPG a la llista.";
+    return;
+  }
+
+  statusEl.textContent =
+    `${channels.length} canals llegits. ` +
+    `Provant ${epgUrls.length} URL d’EPG…`;
+
+  const programmesByUrl = new Map();
+  const loadedEpgUrls = [];
+  const failedEpgUrls = [];
+
+  for (const epgUrl of epgUrls) {
+    try {
+      const xmlText = await fetchEpg(epgUrl);
+      programmesByUrl.set(epgUrl, parseEpg(xmlText));
+      loadedEpgUrls.push(epgUrl);
+    } catch (error) {
+      failedEpgUrls.push(`${epgUrl}: ${error.message}`);
+    }
+  }
+
+  const matches = [];
+
+  for (const channel of channels) {
+    if (!channel.id) continue;
+
+    for (const epgUrl of channel.epgUrls || []) {
+      const programmes = programmesByUrl.get(epgUrl);
+      const programme = programmes?.get(channel.id);
+
+      if (programme) {
+        matches.push({ channel, programme, epgUrl });
+        break;
+      }
+    }
+  }
+
+  renderMatches(matches);
+
+  const statusLines = [];
+
+  if (matches.length) {
+    statusLines.push(
+      `${matches.length} canals amb programa actual trobat ` +
+      `de ${channels.length} canals llegits de ${label}.`
+    );
+  } else {
+    statusLines.push(
+      "No s’ha trobat cap programa actual que coincideixi amb el tvg-id dels canals."
+    );
+  }
+
+  if (failedEpgUrls.length) {
+    statusLines.push(
+      `No s’han pogut carregar algunes fonts EPG:\n${failedEpgUrls.join("\n")}`
+    );
+
+    statusLines.push(
+      `Sí que s'han pogut carregar les fonts EPG:\n` +
+      (loadedEpgUrls.length
+        ? loadedEpgUrls.join("\n")
+        : "Cap font EPG.")
+    );
+  } else {
+    statusLines.push(
+      `S'han pogut carregar les fonts EPG:\n` +
+      (loadedEpgUrls.length
+        ? loadedEpgUrls.join("\n")
+        : "Cap font EPG.")
+    );
+  }
+
+  statusEl.textContent = statusLines.join("\n\n");
+}
+
+playlistUrlEl.value = DEFAULT_PLAYLIST_URL;
+</script>
+</body>
+</html>

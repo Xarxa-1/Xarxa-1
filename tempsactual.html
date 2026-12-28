@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f9">
+  <title>Temps actual — Espluga i Borges</title>
+
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1b2430;
+      background: #f2f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .updated {
+      margin: 0 0 22px;
+      color: #526174;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      max-width: 850px;
+      margin: 0 auto;
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 3px 14px #17203315;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      width: 33.333%;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e3e8ef;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    thead th {
+      background: #eaf0f7;
+      font-size: 1rem;
+    }
+
+    tbody th {
+      font-weight: 600;
+      color: #344256;
+    }
+
+    tbody td {
+      font-size: 1rem;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status {
+      color: #526174;
+      text-align: center;
+    }
+
+    .error {
+      color: #a12222;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      th,
+      td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+      }
+
+      thead th {
+        font-size: 0.9rem;
+      }
+
+      tbody td {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 350px) {
+      th,
+      td {
+        padding: 10px 6px;
+        font-size: 0.82rem;
+      }
+
+      thead th {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Temps actual</h1>
+  <p class="updated" id="updated">Carregant dades…</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Dada</th>
+          <th scope="col">Espluga</th>
+          <th scope="col">Borges</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr>
+          <th colspan="3" class="status">Carregant dades…</th>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const locations = [
+      {
+        key: "espluga",
+        name: "Espluga",
+        latitude: 41.395,
+        longitude: 1.0985
+      },
+      {
+        key: "borges",
+        name: "Borges",
+        latitude: 41.5167,
+        longitude: 0.8667
+      }
+    ];
+
+    const currentVariables = [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "precipitation",
+      "rain",
+      "cloud_cover",
+      "wind_speed_10m",
+      "wind_direction_10m"
+    ];
+
+    const fields = [
+      { key: "temperature_2m", label: "Temperatura", unit: "°C" },
+      { key: "apparent_temperature", label: "Temperatura aparent", unit: "°C" },
+      { key: "relative_humidity_2m", label: "Humitat", unit: "%" },
+      { key: "precipitation", label: "Precipitació", unit: "mm" },
+      { key: "rain", label: "Pluja", unit: "mm" },
+      { key: "cloud_cover", label: "Nuvolositat", unit: "%" },
+      { key: "wind_speed_10m", label: "Velocitat del vent", unit: "km/h" },
+      { key: "wind_direction_10m", label: "Direcció del vent", unit: "°" }
+    ];
+
+    function formatValue(key, value, unit) {
+      if (value === null || value === undefined) return "—";
+
+      const digits = [
+        "relative_humidity_2m",
+        "cloud_cover",
+        "wind_direction_10m"
+      ].includes(key) ? 0 : 1;
+
+      return `${Number(value).toFixed(digits)} ${unit}`;
+    }
+
+    async function loadLocation(location) {
+      const params = new URLSearchParams({
+        latitude: location.latitude,
+        longitude: location.longitude,
+        current: currentVariables.join(","),
+        timezone: "Europe/Madrid"
+      });
+
+      const url = `https://api.open-meteo.com/v1/forecast?${params}`;
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(`Error HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (!data.current) {
+        throw new Error(`No hi ha dades actuals per a ${location.name}.`);
+      }
+
+      return data.current;
+    }
+
+    async function showData() {
+      const body = document.querySelector("#table-body");
+      const updated = document.querySelector("#updated");
+
+      try {
+        const results = await Promise.all(
+          locations.map(async location => ({
+            key: location.key,
+            current: await loadLocation(location)
+          }))
+        );
+
+        const currentData = Object.fromEntries(
+          results.map(result => [result.key, result.current])
+        );
+
+        body.innerHTML = fields.map(field => `
+          <tr>
+            <th scope="row">${field.label}</th>
+            <td>${formatValue(
+              field.key,
+              currentData.espluga[field.key],
+              field.unit
+            )}</td>
+            <td>${formatValue(
+              field.key,
+              currentData.borges[field.key],
+              field.unit
+            )}</td>
+          </tr>
+        `).join("");
+
+        const times = results
+          .map(result => result.current.time)
+          .filter(Boolean)
+          .map(time => new Date(time));
+
+        if (times.length > 0) {
+          const latestTime = new Date(Math.max(...times));
+
+          updated.textContent =
+            `Dades actuals · hora local: ${latestTime.toLocaleTimeString("ca-ES", {
+              hour: "2-digit",
+              minute: "2-digit",
+              timeZone: "Europe/Madrid"
+            })}`;
+        } else {
+          updated.textContent = "Dades actuals · hora local";
+        }
+
+      } catch (error) {
+        body.innerHTML = `
+          <tr>
+            <td colspan="3" class="status error">
+              No s’han pogut carregar les dades: ${error.message}
+            </td>
+          </tr>
+        `;
+        updated.textContent = "No s’han pogut actualitzar les dades.";
+      }
+    }
+
+    showData();
+  </script>
+</body>
+</html>
